@@ -28,6 +28,13 @@ make demo
 
 The demo validates the ledger and CSV exercises, runs both controls and opens `results/report/index.html`. Set `FAULTLINE_NO_OPEN=1` for headless use. To try the built-in partial attempts, run `make eval AGENT=scripted` followed by `make report`. Activate the environment with `. .venv/bin/activate` before using the bare `faultline` command.
 
+## RTL debugging exercise
+
+Why can a FIFO pass a full-queue replacement test and still lose a byte? Try the
+[SystemVerilog ticket](rtl/fifo/instruction.md) or [replay the failure](rtl/fifo/)
+with `make rtl`. Run `make rtl-synth` to check the synthesized design too.
+This optional exercise runs separately from the eight scored software tasks.
+
 ## How a run works
 
 ```mermaid

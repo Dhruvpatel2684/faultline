@@ -1,0 +1,12 @@
+--- starter/fifo.sv
++++ reference/fifo.sv
+@@ -36,8 +36,7 @@
+         end else begin
+             if (push) begin
+                 mem[wr_ptr] <= in_data;
+-                if (count < DEPTH)
+-                    wr_ptr <= advance(wr_ptr);
++                wr_ptr <= advance(wr_ptr);
+             end
+             if (pop)
+                 rd_ptr <= advance(rd_ptr);

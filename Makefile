@@ -63,3 +63,10 @@ ci: lint coverage fixtures validate negative
 .PHONY: verify-results
 verify-results:
 	$(BIN)/python tests/check_results.py
+
+.PHONY: rtl rtl-synth
+rtl:
+	"$(PYTHON)" rtl/fifo/check.py
+
+rtl-synth:
+	"$(PYTHON)" rtl/fifo/check.py --synth
