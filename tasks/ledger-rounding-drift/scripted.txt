@@ -1,0 +1,4 @@
+cat journal.py
+python -I post.py < sample.json
+sed -i 's/ROUND_HALF_EVEN/ROUND_HALF_UP/g' journal.py
+python -I post.py < sample.json

@@ -1,0 +1,25 @@
+{
+  "invoice": "INV-100",
+  "lines": [
+    {
+      "sku": "INK",
+      "quantity": 67,
+      "unit_price": "0.095"
+    },
+    {
+      "sku": "PAPER",
+      "quantity": 66,
+      "unit_price": "1.005"
+    },
+    {
+      "sku": "FOIL",
+      "quantity": 9,
+      "unit_price": "-1.23456"
+    },
+    {
+      "sku": "LABEL",
+      "quantity": 7,
+      "unit_price": "0.003"
+    }
+  ]
+}

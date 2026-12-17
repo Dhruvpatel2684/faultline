@@ -1,0 +1,18 @@
+slug = "ledger-rounding-drift"
+title = "Balance fractional print-shop charges and returns"
+domain = "Double-entry accounting"
+difficulty = "medium"
+bug_count = 3
+expected_tests = 10
+timeout_sec = 300
+tags = ["python", "decimal", "accounting"]
+author = "Dhruv Patel"
+version = "1.0.0"
+created = 2026-12-17
+
+[limits]
+cpu = 1.0
+memory = "256m"
+pids = 64
+
+[calibration]

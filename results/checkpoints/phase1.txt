@@ -1,0 +1,38 @@
+.venv/bin/python -m pytest -q
+......................                                                   [100%]
+22 passed in 0.06s
+All checks passed!
+Success: no issues found in 3 source files
+.venv/bin/python tests/smoke_ledger.py
+sha256:c9ddaee7dd2f9724aa18193b6454be216dcb021941e6de098f3797e8bc0f44b9
+sha256:85b302df4869ff922a85586f28af72474057415b81b809814c6a2f5a40808873
+uid=10001 gid=10001 groups=10001
+{"invoice": "INV-100", "postings": [{"account": "sales", "sku": "INK", "debit": "0.00", "credit": "6.70"}, {"account": "sales", "sku": "PAPER", "debit": "0.00", "credit": "66.00"}, {"account": "sales", "sku": "FOIL", "debit": "11.07", "credit": "0.00"}, {"account": "sales", "sku": "LABEL", "debit": "0.00", "credit": "0.00"}, {"account": "receivable", "sku": null, "debit": "61.60", "credit": "0.00"}]}
+nop
+FFFFFFFFFF                                                               [100%]
+=========================== short test summary info ============================
+FAILED tests/test_outputs.py::test_fractional_unit_cost_across_three_sheets
+FAILED tests/test_outputs.py::test_half_cent_on_a_sale - AssertionError: asse...
+FAILED tests/test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny
+FAILED tests/test_outputs.py::test_bundle_return_exceeds_the_new_charge - Ass...
+FAILED tests/test_outputs.py::test_half_cent_refund_against_an_integer_price
+FAILED tests/test_outputs.py::test_split_returns_leave_zero_receivable - Asse...
+FAILED tests/test_outputs.py::test_positive_and_negative_ties_created_by_quantity
+FAILED tests/test_outputs.py::test_large_offsets_preserve_the_last_cent - Ass...
+FAILED tests/test_outputs.py::test_full_invoice_of_alternating_sales_and_returns
+FAILED tests/test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order
+10 failed in 0.85s
+oracle
+..........                                                               [100%]
+=========================== short test summary info ============================
+PASSED tests/test_outputs.py::test_fractional_unit_cost_across_three_sheets
+PASSED tests/test_outputs.py::test_half_cent_on_a_sale
+PASSED tests/test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny
+PASSED tests/test_outputs.py::test_bundle_return_exceeds_the_new_charge
+PASSED tests/test_outputs.py::test_half_cent_refund_against_an_integer_price
+PASSED tests/test_outputs.py::test_split_returns_leave_zero_receivable
+PASSED tests/test_outputs.py::test_positive_and_negative_ties_created_by_quantity
+PASSED tests/test_outputs.py::test_large_offsets_preserve_the_last_cent
+PASSED tests/test_outputs.py::test_full_invoice_of_alternating_sales_and_returns
+PASSED tests/test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order
+10 passed in 0.80s

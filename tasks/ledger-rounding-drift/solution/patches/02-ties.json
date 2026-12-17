@@ -1,0 +1,7 @@
+[
+  {
+    "file": "journal.py",
+    "before": "decimal.ROUND_HALF_EVEN",
+    "after": "decimal.ROUND_HALF_UP"
+  }
+]

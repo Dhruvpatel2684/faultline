@@ -1,0 +1,7 @@
+[
+  {
+    "file": "journal.py",
+    "before": "currency(line.unit_price) * line.quantity",
+    "after": "currency(line.extension)"
+  }
+]

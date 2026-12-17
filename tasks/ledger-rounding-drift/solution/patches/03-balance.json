@@ -1,0 +1,7 @@
+[
+  {
+    "file": "journal.py",
+    "before": "currency(sum((item.extension for item in invoice.lines), ZERO))",
+    "after": "sum((entry.signed_credit for entry in entries), ZERO)"
+  }
+]
