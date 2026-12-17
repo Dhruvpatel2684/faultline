@@ -1,0 +1,338 @@
+{
+  "tasks": {
+    "ledger-rounding-drift": {
+      "gates": {
+        "schema": {
+          "passed": true,
+          "reason": "valid contract and required files"
+        },
+        "build": {
+          "passed": true,
+          "reason": "both pinned stages built"
+        },
+        "nop": {
+          "passed": true,
+          "reason": "reward=0.000, failed levels=easy,hard,medium"
+        },
+        "oracle": {
+          "passed": true,
+          "reason": "reward=1.000, 0 failed"
+        },
+        "determinism": {
+          "passed": true,
+          "reason": "three identical outcome vectors"
+        },
+        "necessity": {
+          "passed": true,
+          "reason": "01-unit: 5 failed, 02-ties: 4 failed, 03-balance: 3 failed"
+        },
+        "isolation": {
+          "passed": true,
+          "reason": "agent isolated=True, live edit preserved, read-only test mount=True"
+        },
+        "alignment": {
+          "passed": true,
+          "reason": "no candidates"
+        },
+        "collection": {
+          "passed": true,
+          "reason": "10 tests collected"
+        },
+        "leak": {
+          "passed": true,
+          "reason": "no candidates"
+        }
+      },
+      "valid": true,
+      "tests": [
+        {
+          "name": "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+          "level": "easy",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_half_cent_on_a_sale",
+          "level": "easy",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+          "level": "easy",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_split_returns_leave_zero_receivable",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+          "level": "hard",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns",
+          "level": "hard",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order",
+          "level": "hard",
+          "passed": true
+        }
+      ],
+      "digest": "60bfe7b5b33c241a3a057ee2b4197251bb478e343335bfa342ed9902b7e18164",
+      "identity": "4ef921b71f50f60fc451457b3a8612fe21cabbc5071ddf82515af216fa37ec92",
+      "images": {
+        "agent": "sha256:292891ea7a879293ba5916d1a8b4ff419ddf972458f3bca1860c521b91396b6e",
+        "grader": "sha256:b40c0cfeb338530d9ca549400601df581c6ae5ec4e3698b33eb19283349bacb0"
+      },
+      "nop": [
+        {
+          "name": "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+          "level": "easy",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_half_cent_on_a_sale",
+          "level": "easy",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+          "level": "easy",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_split_returns_leave_zero_receivable",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+          "level": "hard",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns",
+          "level": "hard",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order",
+          "level": "hard",
+          "passed": false
+        }
+      ],
+      "repeats": [
+        [
+          {
+            "name": "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_on_a_sale",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_split_returns_leave_zero_receivable",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order",
+            "level": "hard",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "name": "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_on_a_sale",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_split_returns_leave_zero_receivable",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order",
+            "level": "hard",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "name": "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_on_a_sale",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_split_returns_leave_zero_receivable",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order",
+            "level": "hard",
+            "passed": true
+          }
+        ]
+      ],
+      "omissions": {
+        "01-unit": [
+          "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+          "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+          "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+          "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+          "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order"
+        ],
+        "02-ties": [
+          "test_outputs.py::test_half_cent_on_a_sale",
+          "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+          "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+          "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order"
+        ],
+        "03-balance": [
+          "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+          "test_outputs.py::test_split_returns_leave_zero_receivable",
+          "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns"
+        ]
+      }
+    }
+  },
+  "valid": true
+}

@@ -28,7 +28,7 @@
         },
         "isolation": {
           "passed": true,
-          "reason": "agent isolated=True, read-only test mount=True"
+          "reason": "agent isolated=True, live edit preserved, read-only test mount=True"
         },
         "alignment": {
           "passed": true,
@@ -99,8 +99,8 @@
       "digest": "ff0d2f9f388a01861ddf6296910afe8c9cc2a8b759da8cc21aee5bdeb3ada3d8",
       "identity": "85266fdee6879f8678ba5f10d7472fb476568fd0e5f71b893235ef3a54af78e9",
       "images": {
-        "agent": "sha256:5d88f812ad9c349f9aa7353cba227fad48b8dab0fb85022ff0b6b8e7707baffe",
-        "grader": "sha256:e8a096e053bfc2fbddb60e7cca6b12b299c18676f6e7b9d12ad184f03aef6561"
+        "agent": "sha256:df7a4e38ce6820f5053b30eb99916063df1bc739587c7d98fbd2888215bb2339",
+        "grader": "sha256:a79f086f8a0d01592f5e3895951fbe6a1e1a4e42fbeb58a88ac9add069659406"
       },
       "nop": [
         {
@@ -360,7 +360,7 @@
         },
         "isolation": {
           "passed": true,
-          "reason": "agent isolated=True, read-only test mount=True"
+          "reason": "agent isolated=True, live edit preserved, read-only test mount=True"
         },
         "alignment": {
           "passed": true,
@@ -428,11 +428,11 @@
           "passed": true
         }
       ],
-      "digest": "97c85805c0e91f36b036360ee611b434a83f00fe813a9802de4b630887578b8a",
-      "identity": "cd7e4663ecae5acc10f050bb8e420dc06c60646e3ecccd93593ef4b5f16de307",
+      "digest": "0a195fcf7b56bb9ae4c9d0d05a30c912e98ab7cd835fae8b10800b22671a8474",
+      "identity": "41f667596a9505e23a26c0eeff243cc5befd216fb1e48625b200e2c43b118a38",
       "images": {
-        "agent": "sha256:63571197fbd8fd3abf7121d6ff3648759d672b36465627d76c1bd3360cf2a57b",
-        "grader": "sha256:4b16a30209aeaa19f9effb7a12f2d24b428396fe4efa781231aeb3055bace40a"
+        "agent": "sha256:332ea7ed6a113c88ebe43c859e54659d298b008c9553198ad0b7833d1bc8da25",
+        "grader": "sha256:1df26d65bd9be0878a77b23c6d58689ab0190a9f61fa7d7b83df09a2c05a30cd"
       },
       "nop": [
         {
@@ -692,7 +692,7 @@
         },
         "isolation": {
           "passed": true,
-          "reason": "agent isolated=True, read-only test mount=True"
+          "reason": "agent isolated=True, live edit preserved, read-only test mount=True"
         },
         "alignment": {
           "passed": true,
@@ -763,8 +763,8 @@
       "digest": "15e5c1cc16b60f29297e10cef145b6d87d8c4ea5d8396ec8d1b51afd74991353",
       "identity": "d810c7ce73d5aa080da4e3b49d1f4b1d63bebf9c5a97c1930a31c96c86a14273",
       "images": {
-        "agent": "sha256:f0a6450f401cde284b95aaf293e0816013a54a2b943e8092358755457e6be617",
-        "grader": "sha256:066c7eb158818b37b600422b1ac0b2ec739c9126b8fd6bdda9c94bd995b26b09"
+        "agent": "sha256:768c37d3f50c2ec7f7d73c87a774934d53bd66c617f68d984396587f2534e625",
+        "grader": "sha256:3ab00b6563ec67e21d4374e94048649d2d087426877fff6b599d67d670e77082"
       },
       "nop": [
         {
@@ -1025,7 +1025,7 @@
         },
         "isolation": {
           "passed": true,
-          "reason": "agent isolated=True, read-only test mount=True"
+          "reason": "agent isolated=True, live edit preserved, read-only test mount=True"
         },
         "alignment": {
           "passed": true,
@@ -1096,8 +1096,8 @@
       "digest": "60bfe7b5b33c241a3a057ee2b4197251bb478e343335bfa342ed9902b7e18164",
       "identity": "4ef921b71f50f60fc451457b3a8612fe21cabbc5071ddf82515af216fa37ec92",
       "images": {
-        "agent": "sha256:41e9b8ea01aa41fc654d7adfee0668ccd00ab459c01027ab341c9e0e2c3926ed",
-        "grader": "sha256:7b3b44b3ceae18921f96ca1cc22f0f381248d894ed49814ecd2a21fd5f27a1a2"
+        "agent": "sha256:d17baa7239c9602a6129a0ad5005e91e34a278bd59d1cdb8337ec8ddf06735a0",
+        "grader": "sha256:51d36ba8b3ad271fbbd62430386bfa43e9cb9e8e91e71e7bf25a9418120a29b6"
       },
       "nop": [
         {
@@ -1358,7 +1358,7 @@
         },
         "isolation": {
           "passed": true,
-          "reason": "agent isolated=True, read-only test mount=True"
+          "reason": "agent isolated=True, live edit preserved, read-only test mount=True"
         },
         "alignment": {
           "passed": true,
@@ -1429,8 +1429,8 @@
       "digest": "7259494f157cc2812e010c009e19d820c5917d49fc743a62a0ebc01823ca6b6e",
       "identity": "0e0198f0eea8723142bcaed6c54f8f70aaf2965f8b847a74a4e03ba084ac095c",
       "images": {
-        "agent": "sha256:8df6c8bebbbd3eeab2795086eb45414c4a09fd17b173840a581e44a12996bf21",
-        "grader": "sha256:b89310fdb285794d0a602df12983168101b04011b8e9bea64985a262d4834bbf"
+        "agent": "sha256:cc861bd5cdefe743193217473ee324dc9410ee8a19f9918fff92be623fa7d36c",
+        "grader": "sha256:62e6c61e4e50327fd8f3a6d5a3d57dec9aca783b1e1dd706c1a5f66dcdd22619"
       },
       "nop": [
         {
@@ -1692,7 +1692,7 @@
         },
         "isolation": {
           "passed": true,
-          "reason": "agent isolated=True, read-only test mount=True"
+          "reason": "agent isolated=True, live edit preserved, read-only test mount=True"
         },
         "alignment": {
           "passed": true,
@@ -1763,8 +1763,8 @@
       "digest": "e5b924c165758101c3dc69cc41cacc35cec6d5fc0e70b64dc5a85cabd8ae9bc9",
       "identity": "226bdcb6e3ad5bd8b52f9140148f6664bdb98ff4462cacb9f6921e8ced22bbcc",
       "images": {
-        "agent": "sha256:46d8224b213810782f613cbeb60588956f4ff41eb29c9f4a1b6abc369f2b87b8",
-        "grader": "sha256:42082d4604682b4f191efaa41e8ed303687ae18c456dcd3450c26f82064e5d7e"
+        "agent": "sha256:80f8ae63688771e55a16b63fbc54e6759dcac24dac3bcc6a15f690d5d9291ba9",
+        "grader": "sha256:f65bf04f2539889f0aec83c4d833d07c5c294ce7919bee8b865d2eaf3cd5c264"
       },
       "nop": [
         {
@@ -2025,7 +2025,7 @@
         },
         "isolation": {
           "passed": true,
-          "reason": "agent isolated=True, read-only test mount=True"
+          "reason": "agent isolated=True, live edit preserved, read-only test mount=True"
         },
         "alignment": {
           "passed": true,
@@ -2096,8 +2096,8 @@
       "digest": "936e262344731ee828f145aac57aeeededcd49beaebc88df735027e1cf828f1a",
       "identity": "ad162b6562d3660dc584b5346d22b9793a3f74ea8945d4c8df5c0b091334fd59",
       "images": {
-        "agent": "sha256:0f84883f1203d9afdd7231ff49d5642ef52554367795d93f32fe206d1d1d947c",
-        "grader": "sha256:2c630dac4e95d0dd9d94c2b94deb0c01c750a28a1465ed3e014ed05757c0fd44"
+        "agent": "sha256:56fd1c113c4a74ccd1d2f98c6223389d026015f1094a1ed4bdd986251e29e40a",
+        "grader": "sha256:99b691b34afd2031a8cd2bfbf2cb37b70c78039116def29596463d1367d1cb4b"
       },
       "nop": [
         {
@@ -2357,7 +2357,7 @@
         },
         "isolation": {
           "passed": true,
-          "reason": "agent isolated=True, read-only test mount=True"
+          "reason": "agent isolated=True, live edit preserved, read-only test mount=True"
         },
         "alignment": {
           "passed": true,
@@ -2428,8 +2428,8 @@
       "digest": "4730f8eea53b64c9d79bb3302fcf27a29cc13079105d8c735f108477950539cc",
       "identity": "a02502c89d35464f6e5c2468e4af7e5f282de188516eb4b31a13c12997c10a0c",
       "images": {
-        "agent": "sha256:efc3b3ea453da334d9b3c1812fe40c855c7bc63f36db6c5faa93d3ee23b7bbd3",
-        "grader": "sha256:5186ccdcf53c0cc9e55f87f3efa81e330c1ea21a38de0878f1218856f980fd14"
+        "agent": "sha256:d2e15ca86c9f35f0ca3d4be4f52a10a3a920880b5ef9d4fa3b2cfa358fdecf86",
+        "grader": "sha256:f77606bafaacd2d62418b3e8ae28b5bcf01856c5ce6d74df9a65fe5872293292"
       },
       "nop": [
         {

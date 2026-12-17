@@ -4,7 +4,7 @@ REJECTED nop: reward=0.050, failed levels=easy,hard,medium
 REJECTED oracle: reward=0.350, 6 failed
 REJECTED determinism: FLAKY
 REJECTED necessity: 01-unit: 5 failed, 02-ties: 4 failed, 03-balance: 3 failed, 04-unused: 0 failed
-REJECTED isolation: agent isolated=False, read-only test mount=True
+REJECTED isolation: agent isolated=False, live edit preserved, read-only test mount=True
 REJECTED alignment: line 53: 'undocumented-output'
 REJECTED collection: collected 10 tests, expected 11 unique tests
 REJECTED leak: solution

@@ -10,7 +10,7 @@ from typing import Any
 
 from . import lint, sandbox
 from .grading import Grade
-from .integrity import digest, task_identity
+from .integrity import Tampering, digest, task_identity
 from .transfer import test_mount
 
 GATES = (
@@ -53,14 +53,14 @@ def validate_task(folder: Path) -> Report:
             active = "isolation"
             with sandbox.agent_container(images.agent, spec) as name:
                 isolated = sandbox.isolated(name)
-                sandbox.snapshot(name, clean)
+                sandbox.verify_transfer(name, clean)
             with test_mount(folder / "tests", images.grader) as mount:
                 active = "collection"
                 collected = sandbox.grade(clean, spec, images.grader, mount, collect=True)
                 record(
                     "isolation",
                     isolated and collected.readonly,
-                    f"agent isolated={isolated}, read-only test mount={collected.readonly}",
+                    f"agent isolated={isolated}, live edit preserved, read-only test mount={collected.readonly}",
                 )
                 active = "collection"
                 record(active, True, f"{len(collected.tests)} tests collected")
@@ -113,7 +113,9 @@ def validate_task(folder: Path) -> Report:
         detail = str(exc)
         if isinstance(exc, subprocess.CalledProcessError) and exc.stderr:
             detail = str(exc.stderr)[-400:]
-        if "collected " in detail:
+        if isinstance(exc, Tampering):
+            active = "isolation"
+        elif "collected " in detail:
             active = "collection"
         record(active, False, detail)
     report["valid"] = all(g["passed"] for g in gates.values())

@@ -115,10 +115,13 @@ def agent_container(image: str, spec: TaskSpec, seed: int = 42) -> Iterator[str]
                 "docker",
                 "run",
                 "-d",
+                "--rm",
                 "--name",
                 name,
                 *flags(spec),
-                "--tmpfs=/app:size=16m,uid=10001,gid=10001,mode=755,nosuid,nodev,nr_inodes=2048",
+                "--mount",
+                "type=volume,target=/app,volume-nocopy,volume-opt=type=tmpfs,volume-opt=device=tmpfs,"
+                '"volume-opt=o=size=16m,uid=10001,gid=10001,mode=755,nosuid,nodev,nr_inodes=2048"',
                 "-e",
                 f"FAULTLINE_SEED={seed}",
                 "--user=10001:10001",
@@ -186,6 +189,17 @@ def snapshot(name: str, app: Path) -> None:
         ["docker", "cp", name + ":/app/.", "-"], capture_output=True, check=True, timeout=30
     ).stdout
     unpack(data, app)
+
+
+def verify_transfer(name: str, app: Path) -> None:
+    """A visible edit must survive the same export used to score actual agents."""
+    marker = ".faultline-" + uuid4().hex
+    rc, _, _ = command(name, f"printf %s {marker} > {marker}", 10)
+    snapshot(name, app)
+    witness = app / marker
+    if rc or not witness.is_file() or witness.read_text() != marker:
+        raise Tampering("live workspace edit missing from snapshot")
+    witness.unlink()
 
 
 def apply_oracle(folder: Path, app: Path, omit: str = "") -> None:

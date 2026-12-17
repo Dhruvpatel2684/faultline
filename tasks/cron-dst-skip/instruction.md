@@ -38,7 +38,7 @@ Repeated values have no extra effect.
   local minute gets a distinct run. Use the station's actual offset changes,
   including changes shorter than an hour.
 
-For example, this repeated hour is entirely inside the window.
+Both occurrences of 01:15 are inside the example window.
 
 ```json
 {"job":"east","time_zone":"America/Toronto","schedule":"15 1 * * *","after":"2024-11-03T05:00Z","until":"2024-11-03T06:15Z"}

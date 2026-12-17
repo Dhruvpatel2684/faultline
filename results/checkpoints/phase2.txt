@@ -5,7 +5,7 @@ ledger-rounding-drift
   PASS oracle        reward=1.000, 0 failed
   PASS determinism   three identical outcome vectors
   PASS necessity     01-unit: 5 failed, 02-ties: 4 failed, 03-balance: 3 failed
-  PASS isolation     agent isolated=True, read-only test mount=True
+  PASS isolation     agent isolated=True, live edit preserved, read-only test mount=True
   PASS alignment     no candidates
   PASS collection    10 tests collected
   PASS leak          no candidates
