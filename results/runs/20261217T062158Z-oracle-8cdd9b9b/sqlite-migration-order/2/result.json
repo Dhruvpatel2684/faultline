@@ -1,0 +1,91 @@
+{
+  "run_id": "20261217T062158Z-oracle-8cdd9b9b",
+  "agent": "oracle",
+  "task": "sqlite-migration-order",
+  "domain": "Databases",
+  "difficulty": "hard",
+  "version": "1.0.0",
+  "attempt": 2,
+  "seed": 43,
+  "budget": {
+    "wall_sec": 300,
+    "max_steps": 30,
+    "max_tokens": 16000,
+    "max_cost_usd": 1.0
+  },
+  "instruction": "# Loan stations cannot resume a catalog upgrade\n\nMuseum staff update local SQLite databases when a traveling exhibition reaches\na new venue. Some offices installed the crate column before importing the\nobjects. Others saw an already applied change run again after a curator renamed\nthe file. Failed imports have left half-written records behind.\n\nRepair the upgrader in `/app`. Try the included distribution with\n`python -I /app/main.py /tmp/loans.sqlite /app/migrations` and repeat the\ncommand against the same database. Rebuild those sample files with\n`python /app/generate.py`.\n\n## Installation contract\n\nThe two arguments are the path to a SQLite database, which may be new, and\nthe directory of migrations. Use only regular files in that directory named\n`<positive decimal version>_<description>.sql`. Descriptions start with a\nlowercase ASCII letter and continue with lowercase ASCII letters, digits or\nunderscores. Ignore other files. Versions fit in a signed 32-bit integer.\nDirectories contain no duplicate numeric versions.\n\n- Apply pending migrations in increasing **numeric** version order, even\n  across gaps. Leading zeroes are formatting. For example, `002_objects.sql`\n  runs before `10_crates.sql`.\n- Keep a table called `schema_versions` with `version INTEGER PRIMARY KEY` and\n  `filename TEXT NOT NULL`. Record each version and the original basename on\n  successful installation. Skip a recorded version even if its description,\n  padding or content has changed. Never rewrite its history.\n- Execute the complete UTF-8 SQL script. Scripts may include several statements,\n  DDL, inserts, updates, comments, quoted semicolons and triggers. They do\n  not contain transaction control, change connection settings or touch the\n  history table.\n- Each file and its history entry form one atomic change. If a SQL statement\n  fails, stop, leave no changes from that file and retain earlier completed\n  files. The history table must exist even if the first file fails. An operator\n  may replace a failed script and rerun against the same database.\n\n## CLI outcomes\n\nOn success exit 0, leave stderr empty and write only `{\"applied\":[1,2,10]}`\nto stdout for the example above, listing new integer versions in execution\norder. A repeat with nothing pending returns `{\"applied\":[]}`.\n\nOn a SQL error exit 2, leave stdout empty and write only the failing integer\nversion as JSON on stderr, for example `{\"failed\":10}`.\n\nThe grader runs `python -I /app/main.py DATABASE DIRECTORY` from `/app` with a\nfive-second limit per invocation. It checks exit status, streams, decoded JSON,\nand the durable schema, contents and history of the database using a separate\nconnection. Input directories and files are readable. No concurrent writers\nare involved.\n",
+  "baseline_passes": [],
+  "status": "ok",
+  "reward": 1.0,
+  "solved": true,
+  "tests": [
+    {
+      "name": "test_outputs.py::test_dependency_crosses_decimal_boundary",
+      "level": "easy",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_curator_renames_installed_file",
+      "level": "easy",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_first_script_does_not_leave_table_on_failure",
+      "level": "easy",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_numeric_history_across_gaps_and_ignored_files",
+      "level": "medium",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_padded_version_keeps_original_history",
+      "level": "medium",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_keep_earlier_work_when_insert_fails",
+      "level": "medium",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_selected_script_runs_after_column_is_added",
+      "level": "medium",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_operator_retries_after_partial_schema_change",
+      "level": "hard",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_trigger_changes_and_history_share_one_transaction",
+      "level": "hard",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_renumbered_display_names_and_pending_lower_version",
+      "level": "hard",
+      "passed": true
+    }
+  ],
+  "sha256_before": "fa61f6b700a80606b02fd73304ffd8c83429eb78a48521c80c08b84f826a5a5e",
+  "images": {
+    "agent": "sha256:10dd5ec5c61f61d5d5063becb1f06b955d5c802db8ccc7d4b0bab9e7083ec8d4",
+    "grader": "sha256:23e812e4d211aedd9a362b3d5c44664e07bc431a317f3e8318c948e9138fd6cc"
+  },
+  "identity": "ad162b6562d3660dc584b5346d22b9793a3f74ea8945d4c8df5c0b091334fd59",
+  "wall_sec": 0.112536,
+  "sha256_after": "fa61f6b700a80606b02fd73304ffd8c83429eb78a48521c80c08b84f826a5a5e",
+  "workspace_sha256": "e753a42d002b9d394650a0391f87ab06bdcf9266021c3640441379c42660812a",
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "stop_reason": null,
+  "steps": 0,
+  "source": "solved",
+  "category": null,
+  "confidence": null,
+  "step": null,
+  "evidence": "All checks passed."
+}

@@ -1,0 +1,91 @@
+{
+  "run_id": "20261217T062047Z-scripted-8d298e0a",
+  "agent": "scripted",
+  "task": "csv-ingest-quoting",
+  "domain": "Data ingestion",
+  "difficulty": "easy",
+  "version": "1.0.0",
+  "attempt": 3,
+  "seed": 44,
+  "budget": {
+    "wall_sec": 300,
+    "max_steps": 30,
+    "max_tokens": 16000,
+    "max_cost_usd": 1.0
+  },
+  "instruction": "# Receiving desk loses label information\n\nPlant deliveries exported through a supplier's spreadsheet sometimes fail with\na header error. Even when a file loads, the receiving team sees trays marked as\nduplicates and finds handling instructions squeezed onto one line. Repair the\nimporter in `/app`. Use `python -I /app/main.py < /app/shipment.csv` to reproduce\na delivery. The sample can be regenerated with `python /app/generate.py`.\n\n## Import contract\n\nThe CLI reads a single UTF-8 CSV from standard input. Accept an optional byte\norder mark at the start of the file. Suppliers use commas, double-quoted fields\nand doubled quotes inside quoted fields. Files use LF or CRLF. An embedded\nline break, including CRLF, is data inside a quoted field. Ignore empty records\noutside quoted fields. Number the remaining logical records from 1, including\nthe header.\n\nThe first record must contain exactly `tray_id`, `cultivar`, `stems` and `note`\nin any order. Lowercase the headings, trim whitespace and replace each run of\ninternal whitespace with an underscore. For example, `Tray ID` maps to\n`tray_id`. Reject missing, extra or repeated headings.\n\nReturn one tray per data record in input order. Trim the first three fields\nbelow, regardless of their order in the file.\n\n- `tray_id` is a string of 1 to 12 ASCII digits. Preserve every digit.\n  `007` and `7` refer to distinct trays. Repeating the same ID is an error.\n- `cultivar` is nonempty text.\n- `stems` is 1 to 6 ASCII digits representing a positive integer. Return a\n  JSON number, so `004` becomes `4`.\n- `note` retains every character after CSV decoding, including spaces, quotes,\n  commas and embedded line breaks. Empty notes are valid.\n\nOn success, exit 0, leave stderr empty and write only the JSON document to\nstdout. For example, the following shipment\n\n```csv\nTray ID,Cultivar,Stems,Note\n007,Viola,004,\"bay B, left\"\n```\n\nproduces\n\n```json\n{\"trays\":[{\"tray_id\":\"007\",\"cultivar\":\"Viola\",\"stems\":4,\"note\":\"bay B, left\"}]}\n```\n\nOn failure, exit 2, leave stdout empty and write just the first error as JSON\non stderr, for example `{\"error\":\"duplicate\",\"record\":3}`. Use `encoding` at\nrecord 0 for invalid UTF-8, `header` at record 1 for missing or invalid headings,\n`csv` for malformed quoting, `width` for a wrong column count, the field name\nfor invalid values, and `duplicate` for a repeated ID. Validate width before\nfield values, and check duplicates last. No partial slips.\n\nGrading runs `python -I /app/main.py` from `/app` for each input, with a\nfive-second limit. It compares exit status, stream selection and decoded\nJSON, including all field names, types and list order.\n",
+  "baseline_passes": [],
+  "status": "ok",
+  "reward": 0.25,
+  "solved": false,
+  "tests": [
+    {
+      "name": "test_outputs.py::test_spreadsheet_signature",
+      "level": "easy",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_handling_note_wraps",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_identifier_and_quantity_have_different_types",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_signature_and_reordered_header",
+      "level": "medium",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_crlf_in_quoted_note_and_escaped_quote",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_neighboring_label_series_do_not_collide",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_error_after_signature_and_wrapped_note",
+      "level": "medium",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_duplicate_after_similar_label",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_internal_empty_line_and_bom_are_payload",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_crlf_and_lf_notes_in_one_delivery",
+      "level": "hard",
+      "passed": false
+    }
+  ],
+  "sha256_before": "f5c4b0fb9244490a43edcf6c252b0e6557ba4a53d7cbbc3deef41fb564d766ab",
+  "images": {
+    "agent": "sha256:21842d497f262886e8cb1e702fe858066be6c99414a9cdd60378866f51072e0f",
+    "grader": "sha256:b875d89923e060dd2d53d3603cc08e0d175ff7f4761203c530fe4e624368c441"
+  },
+  "identity": "d810c7ce73d5aa080da4e3b49d1f4b1d63bebf9c5a97c1930a31c96c86a14273",
+  "wall_sec": 0.510944,
+  "sha256_after": "f5c4b0fb9244490a43edcf6c252b0e6557ba4a53d7cbbc3deef41fb564d766ab",
+  "workspace_sha256": "2258ae7a7df1285b3cb90fc0190f570fbc8e047b1f51b296eb78861cf40979ca",
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "stop_reason": null,
+  "steps": 4,
+  "source": "rule",
+  "category": "partial-fix",
+  "confidence": null,
+  "step": null,
+  "evidence": "Some checks pass but others still fail, with no observed regression."
+}

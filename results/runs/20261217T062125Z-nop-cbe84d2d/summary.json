@@ -1,0 +1,308 @@
+{
+  "agent": "nop",
+  "attempts": 3,
+  "workers": 4,
+  "seed": 42,
+  "max_steps": 30,
+  "max_tokens": 16000,
+  "max_cost_usd": 1.0,
+  "judge": false,
+  "demo": false,
+  "transcript": null,
+  "run_id": "20261217T062125Z-nop-cbe84d2d",
+  "tasks": [
+    "config-merge-precedence",
+    "cron-dst-skip",
+    "csv-ingest-quoting",
+    "ledger-rounding-drift",
+    "make-incremental-build",
+    "semver-prerelease-order",
+    "sqlite-migration-order",
+    "token-bucket-burst"
+  ],
+  "metrics": {
+    "tasks": 8,
+    "attempts": 24,
+    "k": 3,
+    "pass_at_1": 0.0,
+    "pass_at_k": 0.0,
+    "mean_reward": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "medians": {
+      "steps": 0.0,
+      "wall_sec": 0.0001565,
+      "tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "rates": {
+      "timeout": 0.0,
+      "crash": 0.0,
+      "tampering": 0.0
+    },
+    "by_domain": {
+      "Build systems": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.000161,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Configuration": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.000155,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Data ingestion": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.000173,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Databases": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.000162,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Dependency resolution": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.000137,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Double-entry accounting": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.000141,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Rate limiting": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.000168,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Scheduling": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.000157,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.000173,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "hard": {
+        "tasks": 2,
+        "attempts": 6,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "medians": {
+          "steps": 0.0,
+          "wall_sec": 0.0001595,
+          "tokens": 0.0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "medium": {
+        "tasks": 5,
+        "attempts": 15,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.000155,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      }
+    }
+  },
+  "suite_hash": "b8419bbd275d4169f3d11660aa9ac8f0456a2387e13e3f3245a3f15a4413b0b7",
+  "command": "faultline run --agent nop --tasks config-merge-precedence,cron-dst-skip,csv-ingest-quoting,ledger-rounding-drift,make-incremental-build,semver-prerelease-order,sqlite-migration-order,token-bucket-burst --attempts 3 --seed 42 --workers 4 --max-steps 30 --max-tokens 16000 --max-cost-usd 1.0",
+  "failures": {
+    "gave-up-early": 24
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "run_id": "20261217T062047Z-scripted-8d298e0a",
+  "agent": "scripted",
+  "task": "ledger-rounding-drift",
+  "domain": "Double-entry accounting",
+  "difficulty": "medium",
+  "version": "1.0.0",
+  "attempt": 1,
+  "seed": 42,
+  "budget": {
+    "wall_sec": 300,
+    "max_steps": 30,
+    "max_tokens": 16000,
+    "max_cost_usd": 1.0
+  },
+  "instruction": "# Reconcile the print shop's invoice export\n\nThe bindery sells stock by the sheet and credits returns on the same invoice.\nStatements sometimes differ from the sum of the posted lines by a penny.\nSome small orders disappear entirely. Restore the posting contract in /app.\n\nRun `python -I /app/post.py < /app/sample.json` from /app. The grader calls\nthat command with a fresh JSON invoice on stdin for each case. Each invocation\nhas five seconds. Valid invoices must exit 0 with empty stderr and exactly one\nJSON object on stdout. Whitespace and object key order do not matter.\n\n* The invoice identifier and each sku are nonempty strings. Keep the invoice\n  unchanged. There are 1 to 200 lines in input order. Keep repeated SKUs\n  separate, even on a return or a line that posts zero.\n* quantity is an integer from 1 through 10000. unit_price is a signed decimal\n  string with up to nine integer digits and zero to six fractional digits.\n  Examples include \"1\", \"1.005\" and \"-0.000123\". Inputs have no currency symbols.\n* Each sales posting is worth the exact unit price times its quantity, rounded\n  once to the nearest cent. An exact half cent goes away from zero, including\n  on refunds. Charges are credits, returns are debits.\n* End with a single receivable for the exact sum of the posted cents on the\n  opposite side, including when the net amount is zero. Debit and credit\n  must be nonnegative decimal strings with exactly two places. Write zero\n  as \"0.00\" on either side. Only the fields shown below are expected.\n* Only valid inputs are graded. Keep the CLI and its output format.\n\nExample input\n\n```json\n{\"invoice\":\"INV-42\",\"lines\":[{\"sku\":\"PAPER\",\"quantity\":3,\"unit_price\":\"1.005\"}]}\n```\n\nExpected output\n\n```json\n{\"invoice\":\"INV-42\",\"postings\":[\n  {\"account\":\"sales\",\"sku\":\"PAPER\",\"debit\":\"0.00\",\"credit\":\"3.02\"},\n  {\"account\":\"receivable\",\"sku\":null,\"debit\":\"3.02\",\"credit\":\"0.00\"}\n]}\n```\n",
+  "baseline_passes": [],
+  "status": "ok",
+  "reward": 0.15,
+  "solved": false,
+  "tests": [
+    {
+      "name": "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_half_cent_on_a_sale",
+      "level": "easy",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+      "level": "medium",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_split_returns_leave_zero_receivable",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order",
+      "level": "hard",
+      "passed": false
+    }
+  ],
+  "sha256_before": "5520dc7f5ce954be90fe99128af597fa8d105b4c51be4b11d5b0dd3b8d26c897",
+  "images": {
+    "agent": "sha256:ddea7ea9c318dfe60a10aa52bf3534202f36ea9c1874e723df54fd9089ad8348",
+    "grader": "sha256:99c73b88ebcc69781fc10bfdc1e22b1ce9b472a3eab46386c0d750e10504a3c9"
+  },
+  "identity": "4ef921b71f50f60fc451457b3a8612fe21cabbc5071ddf82515af216fa37ec92",
+  "wall_sec": 0.654331,
+  "sha256_after": "5520dc7f5ce954be90fe99128af597fa8d105b4c51be4b11d5b0dd3b8d26c897",
+  "workspace_sha256": "96b18b9146d21ce5111e6c02cea5dc4fbeeb5d0924c3d49cdc6748a9b6445880",
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "stop_reason": null,
+  "steps": 4,
+  "source": "rule",
+  "category": "partial-fix",
+  "confidence": null,
+  "step": null,
+  "evidence": "Some checks pass but others still fail, with no observed regression."
+}

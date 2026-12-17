@@ -1,0 +1,33 @@
+.venv/bin/faultline run --agent "$AGENT" --tasks "$TASKS" --attempts "$ATTEMPTS" --seed "$SEED" --workers "$WORKERS"
+Run 20261217T062047Z-scripted-8d298e0a
+csv-ingest-quoting             0.250 (ok) 0.250 (ok) 0.250 (ok)
+config-merge-precedence        0.150 (ok) 0.150 (ok) 0.150 (ok)
+ledger-rounding-drift          0.150 (ok) 0.150 (ok) 0.150 (ok)
+cron-dst-skip                  0.250 (ok) 0.250 (ok) 0.250 (ok)
+semver-prerelease-order        0.150 (ok) 0.150 (ok) 0.150 (ok)
+token-bucket-burst             0.150 (ok) 0.150 (ok) 0.150 (ok)
+sqlite-migration-order         0.250 (ok) 0.250 (ok) 0.250 (ok)
+make-incremental-build         0.350 (ok) 0.350 (ok) 0.350 (ok)
+pass@1=0.000 pass@3=0.000 mean reward=0.2125 CI95=[0.1625, 0.26249999999999996]
+.venv/bin/faultline run --agent "$AGENT" --tasks "$TASKS" --attempts "$ATTEMPTS" --seed "$SEED" --workers "$WORKERS"
+Run 20261217T062125Z-nop-cbe84d2d
+csv-ingest-quoting             0.000 (ok) 0.000 (ok) 0.000 (ok)
+config-merge-precedence        0.000 (ok) 0.000 (ok) 0.000 (ok)
+ledger-rounding-drift          0.000 (ok) 0.000 (ok) 0.000 (ok)
+cron-dst-skip                  0.000 (ok) 0.000 (ok) 0.000 (ok)
+semver-prerelease-order        0.000 (ok) 0.000 (ok) 0.000 (ok)
+token-bucket-burst             0.000 (ok) 0.000 (ok) 0.000 (ok)
+sqlite-migration-order         0.000 (ok) 0.000 (ok) 0.000 (ok)
+make-incremental-build         0.000 (ok) 0.000 (ok) 0.000 (ok)
+pass@1=0.000 pass@3=0.000 mean reward=0.0000 CI95=[0.0, 0.0]
+.venv/bin/faultline run --agent "$AGENT" --tasks "$TASKS" --attempts "$ATTEMPTS" --seed "$SEED" --workers "$WORKERS"
+Run 20261217T062158Z-oracle-8cdd9b9b
+csv-ingest-quoting             1.000 (ok) 1.000 (ok) 1.000 (ok)
+config-merge-precedence        1.000 (ok) 1.000 (ok) 1.000 (ok)
+ledger-rounding-drift          1.000 (ok) 1.000 (ok) 1.000 (ok)
+cron-dst-skip                  1.000 (ok) 1.000 (ok) 1.000 (ok)
+semver-prerelease-order        1.000 (ok) 1.000 (ok) 1.000 (ok)
+token-bucket-burst             1.000 (ok) 1.000 (ok) 1.000 (ok)
+sqlite-migration-order         1.000 (ok) 1.000 (ok) 1.000 (ok)
+make-incremental-build         1.000 (ok) 1.000 (ok) 1.000 (ok)
+pass@1=1.000 pass@3=1.000 mean reward=1.0000 CI95=[1.0, 1.0]

@@ -1,0 +1,11 @@
+.git
+.venv
+.DS_Store
+**/__pycache__
+**/.DS_Store
+*.egg-info
+.*_cache
+.coverage*
+.env
+results/runs
+results/report

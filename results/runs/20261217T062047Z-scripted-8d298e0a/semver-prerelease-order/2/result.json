@@ -1,0 +1,91 @@
+{
+  "run_id": "20261217T062047Z-scripted-8d298e0a",
+  "agent": "scripted",
+  "task": "semver-prerelease-order",
+  "domain": "Dependency resolution",
+  "difficulty": "medium",
+  "version": "1.0.0",
+  "attempt": 2,
+  "seed": 43,
+  "budget": {
+    "wall_sec": 300,
+    "max_steps": 30,
+    "max_tokens": 16000,
+    "max_cost_usd": 1.0
+  },
+  "instruction": "# Correct the audio plugin install order\n\nOur studio hosts use a local mirror when choosing a plugin and its fallback\ndownloads. The installer sometimes offers a newer, incompatible pre-1.0 API.\nIt also puts preview 9 ahead of preview 10 and can switch a preferred build\nwhen a second mirror is added.\n\nUpdate the files in `/app` so `python -I /app/main.py` gives a reliable install\nplan. Try the exported request with\n\n```sh\npython -I /app/main.py < /app/mirror.json\n```\n\n## Request and output\n\nEach invocation starts in `/app` and reads one JSON object on stdin. For valid\nrequests, exit 0 within five seconds, leave stderr empty and print exactly one\nJSON object. Only valid requests are graded, and JSON key order and whitespace\nare immaterial.\n\n```json\n{\"requirement\":\"^0.3.2\",\"available\":[\"0.4.0\",\"0.3.5+east\",\"0.3.5+west\",\"0.3.2\"]}\n```\n\n```json\n{\"selected\":\"0.3.5+east\",\"eligible\":[\"0.3.5+east\",\"0.3.5+west\",\"0.3.2\"]}\n```\n\nReturn all eligible entries in descending version precedence. Preserve every\nentry's **original spelling**, repetitions and input order among ties. Select\nthe first eligible entry. When none qualify, return an empty list and\n`\"selected\":null`.\n\n## Version policy\n\nThe mirror uses complete versions `M.m.p[-preview][+build]`. The three core\nnumbers are nonnegative integers compared numerically in that order. Preview\nand build fields each contain one or more dot-separated identifiers made\nfrom ASCII letters, digits and hyphens. Core numbers and all-digit preview\nidentifiers have no leading zeros except the number 0 itself. Build metadata\nhas no effect on range checks or ordering.\n\nFor equal cores, a stable version (no preview) outranks every preview. Compare\npreview identifiers left to right. Compare digit-only identifiers numerically.\nA digit-only identifier ranks below any other kind. Compare other identifiers\nas case-sensitive ASCII strings. If a shared sequence ends without a\ndifference, the longer sequence outranks the shorter one.\n\nThe requirement starts with one operator immediately followed by a full version.\n\n- `=` permits only versions of equal precedence.\n- `~` permits upgrades within the same major and minor.\n- `^` permits upgrades within the same major for a nonzero major. For\n  `^0.m.p` with nonzero minor, stay within `0.m`. For `^0.0.p`, stay at core\n  `0.0.p`. These rules also apply when the lower bound names a preview.\n\nUpgrades include the specified lower bound and exclude anything below it.\nA preview candidate is eligible only if the lower bound is itself a preview\nwith the same three core numbers. Stable releases may follow that preview\naccording to the operator's upgrade rule.\n",
+  "baseline_passes": [],
+  "status": "ok",
+  "reward": 0.15,
+  "solved": false,
+  "tests": [
+    {
+      "name": "test_outputs.py::test_candidate_numbers_over_nine",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_exact_pin_uses_the_first_mirror",
+      "level": "easy",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_caret_before_major_one",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_patch_only_family_can_be_empty",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_preview_lower_bound_and_stable_patch",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_ascii_label_and_numeric_identifier_in_one_position",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_ties_preserve_repetitions_across_a_minor_upgrade",
+      "level": "medium",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_arbitrary_length_numbers_and_longer_identifier_sequences",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_initial_development_promotes_to_stable_only_on_same_core",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_zero_minor_tilde_upgrade_with_preview_builds",
+      "level": "hard",
+      "passed": false
+    }
+  ],
+  "sha256_before": "5aa04303cc08a7a67a73993472f1b539f78124c35ad9fe9d4c0a191ffa3c8db5",
+  "images": {
+    "agent": "sha256:c9318e63953ee8f5b110548440add138fc6d7711e6ab81d8a404b2257e417740",
+    "grader": "sha256:84b86c3fb7b4ac278411ed6cad810dde22c12f8d2cc145324f730de5ba38b941"
+  },
+  "identity": "226bdcb6e3ad5bd8b52f9140148f6664bdb98ff4462cacb9f6921e8ced22bbcc",
+  "wall_sec": 0.613555,
+  "sha256_after": "5aa04303cc08a7a67a73993472f1b539f78124c35ad9fe9d4c0a191ffa3c8db5",
+  "workspace_sha256": "4b754bf6f6b7c5f3fe45fa49a7eaea90be6e59ab42754fbe9b5326edfc9336c9",
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "stop_reason": null,
+  "steps": 4,
+  "source": "rule",
+  "category": "partial-fix",
+  "confidence": null,
+  "step": null,
+  "evidence": "Some checks pass but others still fail, with no observed regression."
+}

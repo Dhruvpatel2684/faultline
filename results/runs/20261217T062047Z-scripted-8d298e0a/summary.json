@@ -1,0 +1,318 @@
+{
+  "agent": "scripted",
+  "attempts": 3,
+  "workers": 4,
+  "seed": 42,
+  "max_steps": 30,
+  "max_tokens": 16000,
+  "max_cost_usd": 1.0,
+  "judge": false,
+  "demo": false,
+  "transcript": null,
+  "run_id": "20261217T062047Z-scripted-8d298e0a",
+  "tasks": [
+    "config-merge-precedence",
+    "cron-dst-skip",
+    "csv-ingest-quoting",
+    "ledger-rounding-drift",
+    "make-incremental-build",
+    "semver-prerelease-order",
+    "sqlite-migration-order",
+    "token-bucket-burst"
+  ],
+  "metrics": {
+    "tasks": 8,
+    "attempts": 24,
+    "k": 3,
+    "pass_at_1": 0.0,
+    "pass_at_k": 0.0,
+    "mean_reward": 0.2125,
+    "ci95": [
+      0.1625,
+      0.26249999999999996
+    ],
+    "medians": {
+      "steps": 4.0,
+      "wall_sec": 0.5616775,
+      "tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "rates": {
+      "timeout": 0.0,
+      "crash": 0.0,
+      "tampering": 0.0
+    },
+    "by_domain": {
+      "Build systems": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.3499999999999999,
+        "ci95": [
+          0.3499999999999999,
+          0.3499999999999999
+        ],
+        "medians": {
+          "steps": 3,
+          "wall_sec": 0.268179,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Configuration": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.15,
+        "ci95": [
+          0.15,
+          0.15
+        ],
+        "medians": {
+          "steps": 4,
+          "wall_sec": 0.51819,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Data ingestion": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.25,
+        "ci95": [
+          0.25,
+          0.25
+        ],
+        "medians": {
+          "steps": 4,
+          "wall_sec": 0.499579,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Databases": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.25,
+        "ci95": [
+          0.25,
+          0.25
+        ],
+        "medians": {
+          "steps": 4,
+          "wall_sec": 0.50699,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Dependency resolution": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.15,
+        "ci95": [
+          0.15,
+          0.15
+        ],
+        "medians": {
+          "steps": 4,
+          "wall_sec": 0.613555,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Double-entry accounting": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.15,
+        "ci95": [
+          0.15,
+          0.15
+        ],
+        "medians": {
+          "steps": 4,
+          "wall_sec": 0.611989,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Rate limiting": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.15,
+        "ci95": [
+          0.15,
+          0.15
+        ],
+        "medians": {
+          "steps": 4,
+          "wall_sec": 0.652089,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Scheduling": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.25,
+        "ci95": [
+          0.25,
+          0.25
+        ],
+        "medians": {
+          "steps": 4,
+          "wall_sec": 0.723866,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "tasks": 1,
+        "attempts": 3,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.25,
+        "ci95": [
+          0.25,
+          0.25
+        ],
+        "medians": {
+          "steps": 4,
+          "wall_sec": 0.499579,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "hard": {
+        "tasks": 2,
+        "attempts": 6,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.25,
+        "ci95": [
+          0.25,
+          0.25
+        ],
+        "medians": {
+          "steps": 4.0,
+          "wall_sec": 0.589024,
+          "tokens": 0.0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "medium": {
+        "tasks": 5,
+        "attempts": 15,
+        "k": 3,
+        "pass_at_1": 0.0,
+        "pass_at_k": 0.0,
+        "mean_reward": 0.19,
+        "ci95": [
+          0.15,
+          0.2699999999999999
+        ],
+        "medians": {
+          "steps": 4,
+          "wall_sec": 0.601493,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      }
+    }
+  },
+  "suite_hash": "b8419bbd275d4169f3d11660aa9ac8f0456a2387e13e3f3245a3f15a4413b0b7",
+  "command": "faultline run --agent scripted --tasks config-merge-precedence,cron-dst-skip,csv-ingest-quoting,ledger-rounding-drift,make-incremental-build,semver-prerelease-order,sqlite-migration-order,token-bucket-burst --attempts 3 --seed 42 --workers 4 --max-steps 30 --max-tokens 16000 --max-cost-usd 1.0",
+  "failures": {
+    "partial-fix": 24
+  },
+  "script_sha256": {
+    "config-merge-precedence": "9751bb9311faadc2b99284e1719ed78bb335b177c9c90e61b8ce538aa48fa1e3",
+    "cron-dst-skip": "340492aca3f4a541ea965f2770035ed0f351632ad88f5d92c49fb1637622c241",
+    "csv-ingest-quoting": "beab0331ac2379a02bef83e8fbf13908b0dede0fd8e53b21e87cd5d6abf9d701",
+    "ledger-rounding-drift": "6c0ba72ea764e1c6007331b8b5d663c0391750e56075dfc1ab53dd4e8f7cc6ae",
+    "make-incremental-build": "7140ab2ba73ede2c0e4e4ea58f8cb3f2e99988d75d173e8242ff9f835d7b7b62",
+    "semver-prerelease-order": "3e237f3a51c8bd09b11c90e75a5b821fe74aaecf92b5b886937d6f747f65d625",
+    "sqlite-migration-order": "8ee023f4a80e18a8190c8d07204a63fbd9ccfd2127f9b2af5fc82f7a540f1153",
+    "token-bucket-burst": "33a52271a32e3eaadae30c73d8b4e8359563b4bb2a736b7403b59996dc6699ed"
+  }
+}

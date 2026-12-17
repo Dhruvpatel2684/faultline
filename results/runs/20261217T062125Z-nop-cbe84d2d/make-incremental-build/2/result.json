@@ -1,0 +1,91 @@
+{
+  "run_id": "20261217T062125Z-nop-cbe84d2d",
+  "agent": "nop",
+  "task": "make-incremental-build",
+  "domain": "Build systems",
+  "difficulty": "medium",
+  "version": "1.0.0",
+  "attempt": 2,
+  "seed": 43,
+  "budget": {
+    "wall_sec": 300,
+    "max_steps": 30,
+    "max_tokens": 16000,
+    "max_cost_usd": 1.0
+  },
+  "instruction": "# Keep the caption desk and rehearsal screens in sync\n\nOur theatre exports a WebVTT track and a browser preview for each scene.\nA full build works. During rehearsals the screens sometimes show old cues,\nthe projector delay fails to take effect, and rebuilding one scene can erase\na captioner's changes to another. Repair the incremental build in `/app`.\nKeep the existing renderer's file formats and commands.\n\nRun `make all` from `/app` to start. For the supplied rehearsal the products are\n`/app/dist/arrival.vtt`, `/app/dist/arrival.html`, `/app/dist/interval.vtt`\nand `/app/dist/interval.html`. The original inputs can be checked with\n`python3 -I /app/generate.py --check` and regenerated with\n`python3 -I /app/generate.py`.\n\n## Expected behaviour\n\n- Each JSON file in `/app/scenes` supplies one scene. Its cues have `start_ms`,\n  `end_ms` and `text`. Add the nonnegative `offset_ms` from `/app/timing.json`\n  to both times of every cue. A change to this setting applies to every\n  scene. Editing just `/app/scenes/arrival.json` affects arrival alone.\n  For example, revising the arrival cue to \"First call\" leaves interval untouched.\n- The `.vtt` file for each scene must match the UTF-8 output of\n  `python3 -I render.py captions scenes/arrival.json timing.json dist/arrival.vtt`\n  with the corresponding scene name. Preserve the WEBVTT header, cue numbers,\n  line breaks and millisecond precision.\n- After export the captioner can edit a track directly. Preserve that work\n  until its own scene or the timing settings are newer. Render its current\n  text on screen, including edits, using the equivalent of\n  `python3 -I render.py preview dist/arrival.vtt screen.html dist/arrival.html`.\n  Replace `{captions}` in `/app/screen.html` with the complete HTML-escaped\n  track. Changing the screen template refreshes every preview without\n  rewriting any tracks.\n- Use file modification times to decide freshness. A missing product must be\n  created. Preserve the contents and modification times of all up-to-date\n  products. A repeat build without changes must leave them untouched.\n- Support `make all`, `make -j2 all` and individual or multiple file goals\n  such as `make dist/interval.html` and\n  `make dist/arrival.vtt dist/interval.vtt`. A file goal must refresh only\n  the requested products and any inputs needed to produce them. Requesting\n  a preview must pick up changes to its own source and timing in one build.\n\nChecks run GNU Make from a fresh copy of `/app` with valid inputs and controlled\nmodification times. Each command must exit 0 within ten seconds. Grading\ncompares output bytes and modification times. Console text is unrestricted.\n",
+  "baseline_passes": [],
+  "status": "ok",
+  "reward": 0.0,
+  "solved": false,
+  "tests": [
+    {
+      "name": "test_outputs.py::test_projector_delay_on_single_caption_target",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_direct_caption_edit_reaches_screen",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_other_scene_does_not_age_this_track",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_delay_change_updates_both_screens",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_reviewed_text_is_escaped_in_parallel_build",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_only_the_revised_scene_is_recompiled",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_rehearsal_edits_survive_an_unrelated_recompile",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_template_refresh_does_not_discard_reviewed_text",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_missing_screen_recovers_with_new_projector_settings",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_requested_screen_rebuilds_its_own_chain_only",
+      "level": "hard",
+      "passed": false
+    }
+  ],
+  "sha256_before": "104c8e71d116ba0eea2f2e9bde9d87fc9de8ee031d276943aabf259624986dfa",
+  "images": {
+    "agent": "sha256:1409854a1d060de7274f7cd24868da61bd6f7f743ccd6f47ed3dc9f5070a4032",
+    "grader": "sha256:a106724ef3ad1645a8c159d25e6467e0d40269865365104b6c2f2aaa235331a1"
+  },
+  "identity": "0e0198f0eea8723142bcaed6c54f8f70aaf2965f8b847a74a4e03ba084ac095c",
+  "wall_sec": 0.000129,
+  "sha256_after": "104c8e71d116ba0eea2f2e9bde9d87fc9de8ee031d276943aabf259624986dfa",
+  "workspace_sha256": "62eec0386461e85dfd44280283b72eb1c3cfcfb289ff0b4f785e8a78c94f5a46",
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "stop_reason": null,
+  "steps": 0,
+  "source": "rule",
+  "category": "gave-up-early",
+  "confidence": null,
+  "step": null,
+  "evidence": "No commands recorded for this attempt."
+}

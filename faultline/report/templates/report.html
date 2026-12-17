@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Faultline · Agent evaluation report</title>
+<style>$css</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap masthead">
+    <a class="brand" href="#top">
+      <svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true" fill="currentColor">
+        <path d="M1 4h19l-4 7H1zM1 14h13l-4 7H1zM1 24h7l-4 7H1z"/>
+        <path d="M23 4h10v7H19zM17 14h16v7H13z" fill="#55ceb6"/>
+      </svg>
+      Faultline
+    </a>
+    <nav aria-label="Report sections">
+      <a href="#overview">Overview</a><a href="#runs">Runs</a>
+      <a href="#validation">Validation</a><a href="#audit">Judge audit</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="overview">
+    <div class="intro">
+      <div>
+        <p class="label">Coding agent benchmark</p>
+        <h1>Evaluation report</h1>
+      </div>
+      <dl class="totals">
+        <div><dt>Runs</dt><dd>$runs</dd></div>
+        <div><dt>Tasks validated</dt><dd><a href="#validation">$count</a></dd></div>
+      </dl>
+    </div>
+    $warnings
+    <h2>Run comparison</h2>
+    <p>Compare runs with the same suite hash and attempt budget. Select an agent to inspect its run.</p>
+    $overview
+    <div class="guide">
+      <p><b>Pass@k</b> estimates the chance of a full solve in k attempts.
+      Mean reward includes partial credit. A dash indicates missing data.</p>
+      <p><b>95% intervals</b> resample tasks with their attempts intact.
+      Small samples may produce narrow or zero-width intervals.</p>
+    </div>
+  </section>
+  <section id="runs">
+    <h2>Run details</h2>
+    $details
+  </section>
+  <section id="validation">
+    <h2>Task validation</h2>
+    <p>The latest recorded checks are shown separately from historical run scores.</p>
+    $validation
+  </section>
+  <section id="audit">
+    <h2>Judge audit</h2>
+    $audit
+  </section>
+</main>
+<footer class="wrap"><b>Faultline</b><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

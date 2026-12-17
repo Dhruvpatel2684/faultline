@@ -16,3 +16,5 @@ memory = "256m"
 pids = 64
 
 [calibration]
+run_ids = ["20261217T062047Z-scripted-8d298e0a"]
+notes = "The task-specific script passed 3 of 10 checks on each of 3 attempts (weighted reward 0.25). Retain intended difficulty pending independent agents."

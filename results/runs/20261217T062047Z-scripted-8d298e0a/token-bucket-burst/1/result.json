@@ -1,0 +1,91 @@
+{
+  "run_id": "20261217T062047Z-scripted-8d298e0a",
+  "agent": "scripted",
+  "task": "token-bucket-burst",
+  "domain": "Rate limiting",
+  "difficulty": "medium",
+  "version": "1.0.0",
+  "attempt": 1,
+  "seed": 42,
+  "budget": {
+    "wall_sec": 300,
+    "max_steps": 30,
+    "max_tokens": 16000,
+    "max_cost_usd": 1.0
+  },
+  "instruction": "# Enforce the rendering budget across bursts and clock changes\n\nThe map team's tile worker sometimes admits several large jobs at once after\nan idle period. Other workers reject small jobs indefinitely during quick\nretries, or change their decisions when the system clock is adjusted. The\nlocal planning tool should give the same decisions as our quota policy.\n\nUpdate the application under `/app`. Preview an example workload with\n\n```sh\npython -I /app/main.py < /app/city.json\n```\n\nEach invocation starts in `/app`, reads one valid JSON object from stdin and\nmust exit 0 within five seconds, with empty stderr and only one JSON object\non stdout. The grader checks parsed values and types, including the order of\ndecisions. Object key order and whitespace do not matter. No invalid requests\nare graded.\n\n## Quota policy\n\n- Start with a full bucket at elapsed time 0. Both `capacity` in whole tokens\n  and `tokens_per_second` are positive integers.\n- Process `jobs` in the given order, including ties. Each job has a nonempty\n  string `tile`, an integer `cost` from 1 to capacity, and two readings in\n  integer milliseconds. Only `elapsed_ms` measures time since startup. It is\n  nonnegative and nondecreasing. The worker's `opened_at_ms` and each job's\n  `utc_ms` are nonnegative wall-clock readings for display. The wall clock\n  can drift, jump or run backwards without changing the budget.\n- Credits accrue continuously at the given rate up to capacity. Keep fractional\n  credit across requests. Discard all excess at capacity, even fractions.\n  Apply refill before each decision.\n- Admit when the current balance covers the cost and deduct the full amount.\n  A refusal spends nothing. There is no automatic retry or advance during a\n  wait. A later job always uses its own arrival time.\n- Return only `decisions`, with one object per job. Preserve the exact `tile`.\n  Report `accepted` as a JSON boolean and `remaining` as whole available tokens\n  rounded down **after** the decision. On acceptance `wait_ms` is integer 0.\n  Otherwise report the smallest positive integer milliseconds until this same\n  cost could be paid, assuming no intervening requests.\n\nFor example, a worker refilling at three tokens per second cannot pay a token\nat 333 ms after spending its last one.\n\n```json\n{\n  \"capacity\": 2, \"tokens_per_second\": 3, \"opened_at_ms\": 1000,\n  \"jobs\": [\n    {\"tile\": \"north\", \"cost\": 2, \"elapsed_ms\": 0, \"utc_ms\": 1000},\n    {\"tile\": \"east\", \"cost\": 1, \"elapsed_ms\": 333, \"utc_ms\": 1333}\n  ]\n}\n```\n\n```json\n{\n  \"decisions\": [\n    {\"tile\": \"north\", \"accepted\": true, \"remaining\": 0, \"wait_ms\": 0},\n    {\"tile\": \"east\", \"accepted\": false, \"remaining\": 0, \"wait_ms\": 1}\n  ]\n}\n```\n",
+  "baseline_passes": [],
+  "status": "ok",
+  "reward": 0.15,
+  "solved": false,
+  "tests": [
+    {
+      "name": "test_outputs.py::test_first_arrival_after_idle_time",
+      "level": "easy",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_half_second_earns_one_token",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_wall_jump_during_simultaneous_requests",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_refill_during_wall_clock_rollback",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_frequent_rejections_keep_fractional_credit",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_capacity_precedes_admission_for_a_burst",
+      "level": "medium",
+      "passed": true
+    },
+    {
+      "name": "test_outputs.py::test_denied_large_job_does_not_block_smaller_one",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_submillisecond_wait_rounds_up_at_a_high_rate",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_saturation_discards_fraction_before_exact_capacity_spend",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_idle_saturation_followed_by_wandering_clock",
+      "level": "hard",
+      "passed": false
+    }
+  ],
+  "sha256_before": "104bd337d5284a8c060be2d44edb23af7fea46c869d5d6439c35edc76e530ab5",
+  "images": {
+    "agent": "sha256:0c3ff0afd285b8296dc6b9e34e419229cfc8dd1dab93ae4d091543d6daaa82c3",
+    "grader": "sha256:5e70ae101866c953f431c3a82e5e16681168d054c22629e84a7c60ef7d575b2f"
+  },
+  "identity": "a02502c89d35464f6e5c2468e4af7e5f282de188516eb4b31a13c12997c10a0c",
+  "wall_sec": 0.673129,
+  "sha256_after": "104bd337d5284a8c060be2d44edb23af7fea46c869d5d6439c35edc76e530ab5",
+  "workspace_sha256": "44a77aebb271a7a3ffc1a00844b7d76d93d9f85801ba2b0dc9a954899d5fe99a",
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "stop_reason": null,
+  "steps": 4,
+  "source": "rule",
+  "category": "partial-fix",
+  "confidence": null,
+  "step": null,
+  "evidence": "Some checks pass but others still fail, with no observed regression."
+}

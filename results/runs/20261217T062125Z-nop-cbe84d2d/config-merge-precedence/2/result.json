@@ -1,0 +1,91 @@
+{
+  "run_id": "20261217T062125Z-nop-cbe84d2d",
+  "agent": "nop",
+  "task": "config-merge-precedence",
+  "domain": "Configuration",
+  "difficulty": "medium",
+  "version": "1.0.0",
+  "attempt": 2,
+  "seed": 43,
+  "budget": {
+    "wall_sec": 300,
+    "max_steps": 30,
+    "max_tokens": 16000,
+    "max_cost_usd": 1.0
+  },
+  "instruction": "# Kiln card previews differ between workstations\n\nCeramics studios print a small card for each kiln load. Potters report the\nwrong number of copies, extra columns and a legend they asked to hide.\nRepair the print preview under `/app`. This service only selects text and\nlayout options for a card.\n\nRun `KILN_LEGEND=false python -I /app/main.py < /app/job.json` for an example.\nRegenerate `/app/defaults.json` and `/app/job.json` with `python /app/generate.py`.\nTreat the bundled defaults as the common template for every job.\n\n## Resolving a job\n\nEach invocation reads one JSON object on stdin, with optional `studio` and\n`recipe` objects. They can provide any subset of the keys below. Inputs use\nthe types shown and copies range from 1 to 99.\n\n```json\n{\n  \"layout\": {\"copies\": 1, \"landscape\": false, \"columns\": [\"clay\", \"glaze\"]},\n  \"legend\": {\"enabled\": true, \"title\": \"Kiln card\", \"swatches\": [\"stoneware\"]}\n}\n```\n\nThe example above shows the defaults. Start from these, apply the studio\npreferences, then the recipe, then any operator settings from the environment.\nThe most specific supplied value wins. Merge objects by key at every depth,\nkeeping unspecified siblings. Lists describe the complete new selection,\nincluding order and repeated elements. An empty list clears a selection.\nKeep explicit `false` and empty strings.\n\nOperator settings are supplied as strings in the process environment.\n\n| Variable | Field | Interpretation |\n| --- | --- | --- |\n| `KILN_COPIES` | `layout.copies` | Decimal integer including zero-padded values, 1 to 99 |\n| `KILN_LANDSCAPE` | `layout.landscape` | Boolean |\n| `KILN_LEGEND` | `legend.enabled` | Boolean |\n| `KILN_TITLE` | `legend.title` | Literal text, including surrounding spaces |\n\nTrim whitespace from booleans and integers. Booleans accept only `true` and\n`false`, ignoring case. Everything else, even an empty string or `0`, is an\ninvalid boolean. Ignore unrecognized environment variables.\n\n## Grading\n\nThe grader runs `python -I /app/main.py` in `/app` with a five-second limit\nper job. It compares the decoded JSON including types, list order, streams and\nexit status. On success, exit 0, emit only the complete settings object to\nstdout and leave stderr empty. For a malformed boolean, exit 2 with empty\nstdout and one JSON error on stderr such as `{\"invalid\":\"KILN_LEGEND\"}`. An\ninvalid job will contain just one bad boolean. All other inputs conform to\nthe schema and ranges above.\n",
+  "baseline_passes": [],
+  "status": "ok",
+  "reward": 0.0,
+  "solved": false,
+  "tests": [
+    {
+      "name": "test_outputs.py::test_recipe_overrides_studio_count",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_clear_default_swatches",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_operator_hides_legend",
+      "level": "easy",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_leave_untouched_siblings_when_overriding",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_recipe_selects_ordered_columns",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_operator_disables_landscape_but_preserves_text_and_count",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_reject_empty_boolean",
+      "level": "medium",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_two_layers_of_selections_and_final_count",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_false_recipe_flag_and_operator_switches",
+      "level": "hard",
+      "passed": false
+    },
+    {
+      "name": "test_outputs.py::test_invalid_operator_input_takes_priority_over_valid_layers",
+      "level": "hard",
+      "passed": false
+    }
+  ],
+  "sha256_before": "d1689e23e71d0b106b8fdaff4e7fafd4c5a0627fd6a511e9f2c7b5fb73a58d0b",
+  "images": {
+    "agent": "sha256:1e45290abeec2a5bb036f5e244a27fe2cffecdedd47571eda68f76ea0d523275",
+    "grader": "sha256:e415b070991169642c9c7a94fb1d1623c7f8e4ec3913494aa3c3becf4067f706"
+  },
+  "identity": "85266fdee6879f8678ba5f10d7472fb476568fd0e5f71b893235ef3a54af78e9",
+  "wall_sec": 0.000155,
+  "sha256_after": "d1689e23e71d0b106b8fdaff4e7fafd4c5a0627fd6a511e9f2c7b5fb73a58d0b",
+  "workspace_sha256": "52cf273c95283f010acd425d6180ccf81e89a3d4f2a39089020aacedf7d588af",
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "stop_reason": null,
+  "steps": 0,
+  "source": "rule",
+  "category": "gave-up-early",
+  "confidence": null,
+  "step": null,
+  "evidence": "No commands recorded for this attempt."
+}

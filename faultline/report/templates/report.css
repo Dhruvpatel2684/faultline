@@ -1,0 +1,159 @@
+:root {
+  --ink: #18282c;
+  --sub: #506265;
+  --teal: #006957;
+  --line: #d5dedb;
+  --paper: #f6f8f6;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, h4, dl, dd, p { margin: 0 }
+a { color: var(--teal); text-decoration: none; text-underline-offset: .22em }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #d47f2a; outline-offset: 3px }
+.wrap { width: min(1160px, 92%); margin: auto }
+header { background: #112d31; color: white }
+.masthead, .brand, nav, .row, .intro, .totals, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.masthead { min-height: 74px; padding: 1rem 0 }
+.brand { color: white; font-size: 1.5rem; font-weight: 700; letter-spacing: -.04em; gap: .65rem }
+nav { gap: 2rem }
+nav a { color: #ddedec; font-size: .9rem; font-weight: 500 }
+section { padding: 2.6rem 0; border-bottom: 1px solid var(--line) }
+.intro { margin: .75rem 0 3rem; align-items: flex-end }
+.label, dt {
+  font: 600 .73rem/1.35 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sub);
+}
+.label { color: var(--teal); letter-spacing: .14em; margin-bottom: .65rem }
+.totals { gap: 2.4rem }
+.totals > div { padding-left: 1.4rem; border-left: 1px solid #c1ceca }
+.totals dd { margin-top: .4rem; font-size: 1.9rem; font-weight: 600; line-height: 1.1 }
+h1 { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -.055em }
+h2 { font-size: 1.65rem; line-height: 1.3; letter-spacing: -.035em }
+h3 { margin: 1.5rem 0 .8rem; font-size: 1.2rem; letter-spacing: -.025em }
+h4 { font-size: 1rem; margin: 1.8rem 0 .7rem }
+p { margin: .4rem 0 1.2rem; color: var(--sub); font-size: .94rem }
+p b { color: var(--ink) }
+li { margin-bottom: .45rem; color: var(--sub); font-size: .9rem }
+.guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.8rem;
+  margin-top: 1rem;
+}
+.guide p { margin: 0; font-size: .84rem }
+.empty, .warning { border-left: 3px solid var(--teal); padding: 1rem; background: white }
+.warning { border-color: #a65314 }
+code, pre { font: .84rem/1.55 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap }
+pre { background: var(--ink); color: #f1fafe; padding: 1rem; border-radius: 5px }
+.sr { position: absolute; height: 1px; width: 1px; clip-path: inset(50%); overflow: hidden }
+.scroll { width: 100%; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: white }
+table { width: 100%; border-collapse: collapse; text-align: right; font-size: .88rem }
+th, td { padding: .8rem 1rem; line-height: 1.45; vertical-align: middle }
+thead th { color: #46595b; background: #edf2ef; font-size: .78rem; font-weight: 600 }
+tbody tr { border-top: 1px solid #e1e8e6 }
+tbody tr:hover { background: #f7fbfa }
+th:first-child { text-align: left; min-width: 8rem }
+th[scope=row] { overflow-wrap: anywhere; font-weight: 600 }
+td { white-space: nowrap }
+.comparison th, .comparison td { padding-block: 1rem }
+.comparison th[scope=row] { font-size: 1.1rem; max-width: 16rem }
+.comparison th:nth-child(2), .comparison td:nth-child(2) { text-align: left }
+.comparison td:nth-last-child(2), .groups td:nth-last-child(2) { width: 20% }
+.id, .run-id { color: var(--sub); display: block; margin-top: .2rem }
+.id, small { font-size: .75rem }
+small { color: var(--sub) }
+.scope { font-size: .78rem; font-weight: 600; padding: .17rem .48rem; border-radius: 4px }
+.complete, .PASS { color: #14654e; background: #def3eb }
+.partial { color: #5b4d23; background: #f6efd9 }
+.FAIL { color: #99391e; background: #ffebe6 }
+.status { display: inline-block; font: bold .72rem/1.3 var(--mono); padding: .26rem; border-radius: 3px }
+.validation th, .validation td { padding: .65rem .5rem; text-align: center }
+.validation th:first-child { min-width: 10rem; text-align: left }
+.validation thead th { font-size: .73rem; overflow-wrap: anywhere }
+.reward { font-weight: 650 }
+.plot {
+  display: inline-block;
+  position: relative;
+  width: min(60%, 9rem);
+  min-width: 5.8rem;
+  height: .5rem;
+  margin-left: .8rem;
+  background: #e1eae7;
+  border-radius: 4px;
+  vertical-align: .09em;
+}
+.plot::before, .plot::after, .plot i { position: absolute; content: ""; border-radius: 4px }
+.plot::before { inset: 0 auto 0 0; width: var(--mean); background: #1f907d }
+.plot i { top: 35%; height: 30%; left: var(--low); right: calc(100% - var(--high)); background: #153c3a }
+.plot::after { width: 3px; height: 16px; top: -4px; left: calc(var(--mean) - 1.5px); background: var(--ink) }
+article { margin-top: 1.25rem; padding: 1.7rem; border: 1px solid var(--line); border-radius: 10px; background: white }
+article:target { border-color: var(--teal) }
+.row { justify-content: flex-start; flex-wrap: wrap }
+.row h3 { margin: 0; font-size: 1.4rem; overflow-wrap: anywhere }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 1rem }
+.facts dt { font: 500 .8rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 0; text-transform: none }
+.facts dd { font-weight: 600; font-size: 1.05rem; margin-top: .25rem }
+.failures td:last-child, .failures th:last-child { text-align: left; white-space: normal; overflow-wrap: anywhere }
+.example { display: block; color: var(--sub); margin-top: .25rem }
+details { margin-top: .7rem; border-top: 1px solid var(--line) }
+summary { color: var(--teal); font-size: .91rem; font-weight: 600; padding: .8rem 0; cursor: pointer }
+footer { padding: 1.6rem 0 3rem; font-size: .87rem }
+@media (max-width: 900px) {
+  .totals { gap: 1.2rem }
+  .intro { align-items: flex-start; flex-direction: column; margin-bottom: 2rem }
+  .totals > div { padding: 0; border: 0 }
+  .totals dd { font-size: 1.5rem }
+  .comparison thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .comparison table, .comparison tbody { display: block }
+  .comparison tr { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; padding: 1rem }
+  .comparison th[scope=row] { max-width: none }
+  .comparison td, .comparison th { text-align: left; padding: 0 }
+  .comparison td::before { content: attr(data-label); display: block; color: var(--sub); font-size: .78rem }
+  .comparison td:nth-last-child(2) { width: auto }
+  .comparison td:last-child, .comparison td:nth-last-child(2), .comparison th { grid-column: 1 / -1 }
+}
+@media (max-width: 640px) {
+  .masthead { align-items: flex-start; flex-direction: column }
+  nav { width: 100%; gap: .6rem }
+  nav a { font-size: .82rem }
+  section { padding: 2rem 0 }
+  .guide { grid-template-columns: 1fr; gap: .7rem }
+  article { padding: 1rem }
+  .failures thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .failures table, .failures tbody { display: block }
+  .failures tr { display: grid; grid-template-columns: 1fr auto; gap: .5rem; padding: 1rem }
+  .failures td, .failures th { padding: 0 }
+  .failures td:nth-child(2)::before { content: "Count "; color: var(--sub) }
+  .failures td:last-child { grid-column: 1 / -1 }
+  .groups th:first-child, .validation th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    box-shadow: 1px 0 var(--line);
+    background: white;
+    min-width: 7rem;
+    max-width: 7rem;
+  }
+  .groups thead th:first-child, .validation thead th:first-child { background: #edf2ef }
+}
+@media print {
+  body { background: white }
+  header, footer { display: none }
+  .wrap { width: 100% }
+  section, article { padding: 1rem 0; border: 0 }
+  .scroll { overflow: visible }
+  th, td, .validation th, .validation td { font-size: 8pt; padding: 3pt }
+  tr { break-inside: avoid }
+}

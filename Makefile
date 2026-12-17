@@ -7,11 +7,13 @@ WORKERS ?= 2
 TASKS ?= all
 SEED ?= 42
 export AGENT ATTEMPTS WORKERS TASKS SEED SLUG
-.PHONY: setup lint test validate eval report demo new-task list smoke
+.PHONY: setup lint test validate eval report demo new-task list smoke coverage negative ci fixtures
 
 setup:
-	@test -n "$(PYTHON)" || (echo "Set PYTHON to a Python 3.11+ interpreter"; exit 1)
-	$(PYTHON) -m venv .venv
+	@if [ ! -x $(BIN)/python ]; then \
+	  test -n "$(PYTHON)" || { echo "Set PYTHON to a Python 3.11+ interpreter"; exit 1; }; \
+	  "$(PYTHON)" -m venv .venv; \
+	fi
 	$(BIN)/python -m pip install --disable-pip-version-check -c requirements-dev.txt -e '.[dev]'
 
 lint:
@@ -42,3 +44,18 @@ new-task:
 
 smoke:
 	$(BIN)/python tests/smoke_ledger.py
+
+coverage:
+	$(BIN)/python -m coverage run -m pytest -q
+	$(BIN)/python -m coverage report --fail-under=85
+
+negative:
+	$(BIN)/python tests/broken_tasks.py
+
+fixtures:
+	$(BIN)/python tests/check_fixtures.py
+
+ci: lint coverage fixtures validate negative
+	$(BIN)/python tests/check_sandbox.py
+	$(MAKE) eval AGENT=scripted TASKS=ledger-rounding-drift ATTEMPTS=1
+	$(MAKE) report
