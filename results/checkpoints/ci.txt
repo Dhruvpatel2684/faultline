@@ -1,0 +1,234 @@
+Local CI in a separate fresh clone. Setup output abbreviated. Local paths redacted.
+CI=true make setup ci && CI=true make demo && make verify-results
+Commit d46e326193c496a6aeb7be333906ffb5d693a016
+Successfully installed annotated-types-0.8.0 coverage-7.13.1 faultline-bench-0.1.0 iniconfig-2.3.1 librt-0.17.0 mypy-1.19.1 mypy_extensions-1.2.0 packaging-26.4 pathspec-1.1.1 pluggy-1.7.0 pydantic-2.12.5 pydantic-core-2.41.5 pygments-2.21.0 pytest-9.0.2 ruff-0.14.10 typing-inspection-0.4.5 typing_extensions-4.16.0
+.venv/bin/ruff format --check .
+80 files already formatted
+.venv/bin/ruff check .
+All checks passed!
+.venv/bin/mypy --strict faultline
+Success: no issues found in 30 source files
+.venv/bin/python -m coverage run -m pytest -q
+........................................................................ [ 32%]
+........................................................................ [ 64%]
+........................................................................ [ 96%]
+.......                                                                  [100%]
+223 passed in 1.01s
+.venv/bin/python -m coverage report --fail-under=85
+Name                           Stmts   Miss  Cover   Missing
+------------------------------------------------------------
+faultline/__init__.py              0      0   100%
+faultline/agents/__init__.py       0      0   100%
+faultline/agents/base.py          32      0   100%
+faultline/agents/human.py         26      0   100%
+faultline/agents/llm.py          136      0   100%
+faultline/agents/nop.py            6      0   100%
+faultline/agents/oracle.py        11      0   100%
+faultline/agents/scripted.py      15      0   100%
+faultline/cli.py                  89      1    99%   117
+faultline/grader/__init__.py       0      0   100%
+faultline/grader/conftest.py      20     20     0%   3-33
+faultline/grader/guest.py         12     12     0%   3-20
+faultline/grading.py              34      0   100%
+faultline/integrity.py            27      0   100%
+faultline/judge_audit.py         170      1    99%   261
+faultline/lint.py                 39      0   100%
+faultline/metrics.py              77      0   100%
+faultline/report/__init__.py       0      0   100%
+faultline/report/build.py         15      0   100%
+faultline/report/evidence.py     101      0   100%
+faultline/report/html.py         125      0   100%
+faultline/report/markdown.py      66      0   100%
+faultline/runner.py              173      0   100%
+faultline/sandbox.py             122      0   100%
+faultline/scaffold.py             25      0   100%
+faultline/spec.py                 47      0   100%
+faultline/taxonomy.py             82      0   100%
+faultline/trajectory.py           30      0   100%
+faultline/transfer.py             43      0   100%
+faultline/validate.py             98      1    99%   117
+------------------------------------------------------------
+TOTAL                           1621     35    98%
+.venv/bin/python tests/check_fixtures.py
+PASS config-merge-precedence
+PASS cron-dst-skip
+PASS csv-ingest-quoting
+PASS ledger-rounding-drift
+PASS make-incremental-build
+PASS semver-prerelease-order
+PASS sqlite-migration-order
+PASS token-bucket-burst
+.venv/bin/faultline validate --all
+config-merge-precedence
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-order: 3 failed, 02-lists: 3 failed, 03-boolean: 5 failed
+  PASS isolation     agent isolated=True, live edit preserved, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+cron-dst-skip
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-day-union: 4 failed, 02-absent-minute: 3 failed, 03-repeated-minute: 4 failed
+  PASS isolation     agent isolated=True, live edit preserved, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+csv-ingest-quoting
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-encoding: 4 failed, 02-lines: 4 failed, 03-identity: 4 failed
+  PASS isolation     agent isolated=True, live edit preserved, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+ledger-rounding-drift
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-unit: 5 failed, 02-ties: 4 failed, 03-balance: 3 failed
+  PASS isolation     agent isolated=True, live edit preserved, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+make-incremental-build
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-timing: 3 failed, 02-preview: 6 failed, 03-scenes: 4 failed
+  PASS isolation     agent isolated=True, live edit preserved, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+semver-prerelease-order
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-identifier-order: 6 failed, 02-mirror-priority: 3 failed, 03-zero-major: 3 failed
+  PASS isolation     agent isolated=True, live edit preserved, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+sqlite-migration-order
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-order: 4 failed, 02-version: 3 failed, 03-transaction: 4 failed
+  PASS isolation     agent isolated=True, live edit preserved, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+token-bucket-burst
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-cap-balance: 4 failed, 02-subsecond-credit: 6 failed, 03-elapsed-clock: 3 failed
+  PASS isolation     agent isolated=True, live edit preserved, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+Task                           Passed   Status
+config-merge-precedence        10/10    PASS
+cron-dst-skip                  10/10    PASS
+csv-ingest-quoting             10/10    PASS
+ledger-rounding-drift          10/10    PASS
+make-incremental-build         10/10    PASS
+semver-prerelease-order        10/10    PASS
+sqlite-migration-order         10/10    PASS
+token-bucket-burst             10/10    PASS
+.venv/bin/python tests/broken_tasks.py
+REJECTED schema: 1 validation error for TaskSpec
+REJECTED build: use a digest-pinned base and the two standard stages
+REJECTED nop: reward=0.050, failed levels=easy,hard,medium
+REJECTED oracle: reward=0.350, 6 failed
+REJECTED determinism: FLAKY
+REJECTED necessity: 01-unit: 5 failed, 02-ties: 4 failed, 03-balance: 3 failed, 04-unused: 0 failed
+REJECTED isolation: agent isolated=False, live edit preserved, read-only test mount=True
+REJECTED alignment: line 53: 'undocumented-output'
+REJECTED collection: collected 10 tests, expected 11 unique tests
+REJECTED leak: solution
+.venv/bin/python tests/check_sandbox.py
+PASS reserved module rejected
+PASS external command timeout
+PASS submitted CLI cannot read tests or rewrite app in grader
+make eval AGENT=scripted TASKS=ledger-rounding-drift ATTEMPTS=1
+.venv/bin/faultline run --agent "$AGENT" --tasks "$TASKS" --attempts "$ATTEMPTS" --seed "$SEED" --workers "$WORKERS"
+Run 20261217T062732Z-scripted-b89568a4
+ledger-rounding-drift          0.150 (ok)
+pass@1=0.000 mean reward=0.1500 CI95=[0.1500, 0.1500]
+make report verify-results
+.venv/bin/faultline report
+Wrote results/report/index.html and LEADERBOARD.md
+.venv/bin/python tests/check_results.py
+PASS 8 task identities, controls and omission witnesses
+PASS 20261217T062047Z-scripted-8d298e0a — 24 attempts
+PASS 20261217T062125Z-nop-cbe84d2d — 24 attempts
+PASS 20261217T062158Z-oracle-8cdd9b9b — 24 attempts
+PASS 20261217T062452Z-nop-62e806e1 — 2 attempts
+PASS 20261217T062455Z-oracle-5aaa720e — 2 attempts
+PASS 20261217T062732Z-scripted-b89568a4 — 1 attempts
+.venv/bin/faultline demo
+ledger-rounding-drift
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-unit: 5 failed, 02-ties: 4 failed, 03-balance: 3 failed
+  PASS isolation     agent isolated=True, live edit preserved, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+csv-ingest-quoting
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-encoding: 4 failed, 02-lines: 4 failed, 03-identity: 4 failed
+  PASS isolation     agent isolated=True, live edit preserved, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+Task                           Passed   Status
+ledger-rounding-drift          10/10    PASS
+csv-ingest-quoting             10/10    PASS
+Run 20261217T062748Z-nop-c522d2fd
+csv-ingest-quoting             0.000 (ok)
+ledger-rounding-drift          0.000 (ok)
+pass@1=0.000 mean reward=0.0000 CI95=[0.0000, 0.0000]
+Run 20261217T062751Z-oracle-dafa9efb
+csv-ingest-quoting             1.000 (ok)
+ledger-rounding-drift          1.000 (ok)
+pass@1=1.000 mean reward=1.0000 CI95=[1.0000, 1.0000]
+file://<fresh-checkout>/results/report/index.html
+.venv/bin/python tests/check_results.py
+PASS 8 task identities, controls and omission witnesses
+PASS 20261217T062047Z-scripted-8d298e0a — 24 attempts
+PASS 20261217T062125Z-nop-cbe84d2d — 24 attempts
+PASS 20261217T062158Z-oracle-8cdd9b9b — 24 attempts
+PASS 20261217T062452Z-nop-62e806e1 — 2 attempts
+PASS 20261217T062455Z-oracle-5aaa720e — 2 attempts
+PASS 20261217T062732Z-scripted-b89568a4 — 1 attempts
+PASS 20261217T062748Z-nop-c522d2fd — 2 attempts
+PASS 20261217T062751Z-oracle-dafa9efb — 2 attempts
