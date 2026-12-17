@@ -12,6 +12,19 @@ def main() -> int:
         "command", choices=["list", "validate", "run", "report", "new-task", "demo"]
     )
     args, rest = parser.parse_known_args()
+    if args.command == "validate":
+        from .validate import validate
+
+        if len(rest) != 1:
+            parser.error("select a task or --all")
+        folders = sorted(
+            p
+            for p in Path("tasks").iterdir()
+            if p.is_dir() and (rest[0] == "--all" or rest[0] == p.name)
+        )
+        if not folders:
+            parser.error("unknown task")
+        return int(not validate(folders, Path("results/validation.json"), 4))
     if args.command != "list":
         parser.error(f"{args.command} is reserved for a later phase")
     if rest:

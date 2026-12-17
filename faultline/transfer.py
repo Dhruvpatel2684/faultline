@@ -1,11 +1,13 @@
 """Transport task files using Docker volumes and streams, without host bind mounts."""
 
 import io
+import shutil
 import subprocess
 import tarfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 
@@ -53,7 +55,7 @@ def test_mount(tests: Path, image: str) -> Iterator[str]:
                 "-C",
                 "/data",
             ],
-            input=pack(tests),
+            input=pack_tests(tests),
             check=True,
             timeout=30,
         )
@@ -62,3 +64,14 @@ def test_mount(tests: Path, image: str) -> Iterator[str]:
         subprocess.run(
             ["docker", "volume", "rm", name], check=True, capture_output=True, timeout=20
         )
+
+
+def pack_tests(tests: Path) -> bytes:
+    with TemporaryDirectory() as tmp:
+        combined = Path(tmp) / "tests"
+        shutil.copytree(tests, combined, symlinks=True)
+        for name in ("guest.py", "conftest.py"):
+            if (combined / name).exists():
+                raise ValueError(f"reserved grader file: {name}")
+            shutil.copyfile(Path(__file__).parent / "grader" / name, combined / name)
+        return pack(combined)

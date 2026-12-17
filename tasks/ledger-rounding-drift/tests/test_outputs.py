@@ -2,10 +2,10 @@
 
 import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
+import guest
 import pytest
 
 APP = Path(os.environ.get("FAULTLINE_APP", "/app")).resolve()
@@ -40,7 +40,7 @@ def _check_invoice(invoice: str, *lines: Line) -> None:
     balance = sum(cents for _, _, _, cents in lines)
     postings.append(_posting("receivable", None, -balance))
 
-    result = subprocess.run(
+    result = guest.run(
         [sys.executable, "-I", str(APP / "post.py")],
         cwd=APP,
         input=json.dumps(request),

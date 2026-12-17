@@ -10,6 +10,6 @@ WORKDIR /grade
 
 FROM base AS agent
 COPY --chown=10001:10001 app/ /app/
-RUN chown 10001:10001 /app
+RUN chown 10001:10001 /app && cp -R /app /seed
 USER 10001:10001
 CMD ["sh"]
