@@ -274,8 +274,9 @@ def run_suite(
         }
         summary["model"] = os.environ.get("FAULTLINE_MODEL")
     write(run / "summary.json", summary)
-    print(
-        f"pass@1={metrics['pass_at_1']:.3f} pass@{metrics['k']}={metrics['pass_at_k']:.3f} "
-        f"mean reward={metrics['mean_reward']:.4f} CI95={metrics['ci95']}"
-    )
+    solves = f"pass@1={metrics['pass_at_1']:.3f}"
+    if metrics["k"] > 1:
+        solves += f" pass@{metrics['k']}={metrics['pass_at_k']:.3f}"
+    low, high = metrics["ci95"]
+    print(f"{solves} mean reward={metrics['mean_reward']:.4f} CI95=[{low:.4f}, {high:.4f}]")
     return summary

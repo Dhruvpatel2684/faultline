@@ -58,4 +58,8 @@ fixtures:
 ci: lint coverage fixtures validate negative
 	$(BIN)/python tests/check_sandbox.py
 	$(MAKE) eval AGENT=scripted TASKS=ledger-rounding-drift ATTEMPTS=1
-	$(MAKE) report
+	$(MAKE) report verify-results
+
+.PHONY: verify-results
+verify-results:
+	$(BIN)/python tests/check_results.py

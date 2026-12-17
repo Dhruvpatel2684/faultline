@@ -1,0 +1,9 @@
+.venv/bin/faultline report
+Wrote results/report/index.html and LEADERBOARD.md
+.venv/bin/python tests/check_results.py
+PASS 8 task identities, controls and omission witnesses
+PASS 20261217T062047Z-scripted-8d298e0a — 24 attempts
+PASS 20261217T062125Z-nop-cbe84d2d — 24 attempts
+PASS 20261217T062158Z-oracle-8cdd9b9b — 24 attempts
+PASS 20261217T062452Z-nop-62e806e1 — 2 attempts
+PASS 20261217T062455Z-oracle-5aaa720e — 2 attempts

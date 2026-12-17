@@ -1,0 +1,139 @@
+{
+  "agent": "oracle",
+  "attempts": 1,
+  "workers": 2,
+  "seed": 42,
+  "max_steps": 30,
+  "max_tokens": 16000,
+  "max_cost_usd": 1.0,
+  "judge": false,
+  "demo": true,
+  "transcript": null,
+  "run_id": "20261217T062455Z-oracle-5aaa720e",
+  "tasks": [
+    "ledger-rounding-drift",
+    "csv-ingest-quoting"
+  ],
+  "metrics": {
+    "tasks": 2,
+    "attempts": 2,
+    "k": 1,
+    "pass_at_1": 1.0,
+    "pass_at_k": 1.0,
+    "mean_reward": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "medians": {
+      "steps": 0.0,
+      "wall_sec": 0.0327835,
+      "tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "rates": {
+      "timeout": 0.0,
+      "crash": 0.0,
+      "tampering": 0.0
+    },
+    "by_domain": {
+      "Data ingestion": {
+        "tasks": 1,
+        "attempts": 1,
+        "k": 1,
+        "pass_at_1": 1.0,
+        "pass_at_k": 1.0,
+        "mean_reward": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.035131,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "Double-entry accounting": {
+        "tasks": 1,
+        "attempts": 1,
+        "k": 1,
+        "pass_at_1": 1.0,
+        "pass_at_k": 1.0,
+        "mean_reward": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.030436,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "tasks": 1,
+        "attempts": 1,
+        "k": 1,
+        "pass_at_1": 1.0,
+        "pass_at_k": 1.0,
+        "mean_reward": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.035131,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      },
+      "medium": {
+        "tasks": 1,
+        "attempts": 1,
+        "k": 1,
+        "pass_at_1": 1.0,
+        "pass_at_k": 1.0,
+        "mean_reward": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "medians": {
+          "steps": 0,
+          "wall_sec": 0.030436,
+          "tokens": 0,
+          "cost_usd": 0.0
+        },
+        "rates": {
+          "timeout": 0.0,
+          "crash": 0.0,
+          "tampering": 0.0
+        }
+      }
+    }
+  },
+  "suite_hash": "135a6b6bcbf7e147dc053dc3de72f82f624bc72043f13b38c2555d0fdc29a2c3",
+  "command": "faultline run --agent oracle --tasks ledger-rounding-drift,csv-ingest-quoting --attempts 1 --seed 42 --workers 2 --max-steps 30 --max-tokens 16000 --max-cost-usd 1.0",
+  "failures": {}
+}

@@ -81,7 +81,7 @@ The recorded agents are controls. The scripted attempt repairs one aspect of eac
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | oracle | 20261217T062158Z-oracle-8cdd9b9b | Full suite | b8419bbd275d | 8 | 3 | 100.0% | 100.0% | 3 | 100.0% | 100.0% – 100.0% |
 | nop | 20261217T062125Z-nop-cbe84d2d | Full suite | b8419bbd275d | 8 | 3 | 0.0% | 0.0% | 3 | 0.0% | 0.0% – 0.0% |
-| scripted | 20261217T062047Z-scripted-8d298e0a | Full suite | b8419bbd275d | 8 | 3 | 0.0% | 0.0% | 3 | 21.2% | 16.2% – 26.2% |
+| scripted | 20261217T062047Z-scripted-8d298e0a | Full suite | b8419bbd275d | 8 | 3 | 0.0% | 0.0% | 3 | 21.25% | 16.25% – 26.25% |
 
 Each row represents one run. Compare only matching suite hashes and attempt budgets. The interval resamples tasks with all their attempts. Small suites can give narrow or even zero-width intervals. The dash marks missing measurements.
 
@@ -122,13 +122,14 @@ Judge agreement is unmeasured. Paired human labels and judge predictions are pen
 | `make list` | Available slugs, intended difficulty and domain |
 | `make lint test` | Ruff formatting, lint, strict mypy and host unit tests |
 | `make coverage` | Harness statement coverage and the enforced minimum |
+| `make verify-results` | Recalculate run metrics and check test evidence against the validated suite |
 | `make fixtures` | Byte comparisons after seeded regeneration |
 | `make eval AGENT=oracle` | Reference results under `results/runs/` |
 | `make eval AGENT=scripted TASKS=ledger-rounding-drift ATTEMPTS=1` | One partial attempt and its JSONL trace |
 | `make report` | Offline HTML, leaderboard and this evidence section |
 | `make ci` | Local CI checks with Docker, including damaged copies and permission tests |
 
-See [how to run a human or a model](docs/AGENTS.md), the [methodology](docs/METHODOLOGY.md), [threat model](docs/THREAT_MODEL.md), [limitations](docs/LIMITATIONS.md), [decisions](docs/DECISIONS.md) and [review notes](docs/REVIEW.md). Only run trusted checkouts. The validation process executes task-author scripts. Review trajectories before sharing them externally.
+See [how to run a human or a model](docs/AGENTS.md), the [methodology](docs/METHODOLOGY.md), [threat model](docs/THREAT_MODEL.md), [limitations](docs/LIMITATIONS.md), [decisions](docs/DECISIONS.md), [review notes](docs/REVIEW.md) and [recording script](docs/DEMO.md). Only run trusted checkouts. The validation process executes task-author scripts. Review trajectories before sharing them externally.
 
 ## Add a task
 

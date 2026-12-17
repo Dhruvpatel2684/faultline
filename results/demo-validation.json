@@ -1,0 +1,671 @@
+{
+  "tasks": {
+    "ledger-rounding-drift": {
+      "gates": {
+        "schema": {
+          "passed": true,
+          "reason": "valid contract and required files"
+        },
+        "build": {
+          "passed": true,
+          "reason": "both pinned stages built"
+        },
+        "nop": {
+          "passed": true,
+          "reason": "reward=0.000, failed levels=easy,hard,medium"
+        },
+        "oracle": {
+          "passed": true,
+          "reason": "reward=1.000, 0 failed"
+        },
+        "determinism": {
+          "passed": true,
+          "reason": "three identical outcome vectors"
+        },
+        "necessity": {
+          "passed": true,
+          "reason": "01-unit: 5 failed, 02-ties: 4 failed, 03-balance: 3 failed"
+        },
+        "isolation": {
+          "passed": true,
+          "reason": "agent isolated=True, live edit preserved, read-only test mount=True"
+        },
+        "alignment": {
+          "passed": true,
+          "reason": "no candidates"
+        },
+        "collection": {
+          "passed": true,
+          "reason": "10 tests collected"
+        },
+        "leak": {
+          "passed": true,
+          "reason": "no candidates"
+        }
+      },
+      "valid": true,
+      "tests": [
+        {
+          "name": "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+          "level": "easy",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_half_cent_on_a_sale",
+          "level": "easy",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+          "level": "easy",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_split_returns_leave_zero_receivable",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+          "level": "hard",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns",
+          "level": "hard",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order",
+          "level": "hard",
+          "passed": true
+        }
+      ],
+      "digest": "95e42751ccc29c08c6293495eb1924859f134ea0c4138d943d2e258c51a9aa72",
+      "identity": "4ef921b71f50f60fc451457b3a8612fe21cabbc5071ddf82515af216fa37ec92",
+      "images": {
+        "agent": "sha256:b4ca53c83a193e796b34d29caccb85d93454710dfdc17037ea4e1e2d42a6eef2",
+        "grader": "sha256:04b751f7197d36910479b982a75c550f39f14de19780612f150a8a6522a563f2"
+      },
+      "nop": [
+        {
+          "name": "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+          "level": "easy",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_half_cent_on_a_sale",
+          "level": "easy",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+          "level": "easy",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_split_returns_leave_zero_receivable",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+          "level": "hard",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns",
+          "level": "hard",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order",
+          "level": "hard",
+          "passed": false
+        }
+      ],
+      "repeats": [
+        [
+          {
+            "name": "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_on_a_sale",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_split_returns_leave_zero_receivable",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order",
+            "level": "hard",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "name": "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_on_a_sale",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_split_returns_leave_zero_receivable",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order",
+            "level": "hard",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "name": "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_on_a_sale",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_split_returns_leave_zero_receivable",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order",
+            "level": "hard",
+            "passed": true
+          }
+        ]
+      ],
+      "omissions": {
+        "01-unit": [
+          "test_outputs.py::test_fractional_unit_cost_across_three_sheets",
+          "test_outputs.py::test_bundle_return_exceeds_the_new_charge",
+          "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+          "test_outputs.py::test_large_offsets_preserve_the_last_cent",
+          "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order"
+        ],
+        "02-ties": [
+          "test_outputs.py::test_half_cent_on_a_sale",
+          "test_outputs.py::test_half_cent_refund_against_an_integer_price",
+          "test_outputs.py::test_positive_and_negative_ties_created_by_quantity",
+          "test_outputs.py::test_mixed_adjustments_keep_zero_lines_in_order"
+        ],
+        "03-balance": [
+          "test_outputs.py::test_two_discarded_fractions_do_not_create_a_penny",
+          "test_outputs.py::test_split_returns_leave_zero_receivable",
+          "test_outputs.py::test_full_invoice_of_alternating_sales_and_returns"
+        ]
+      }
+    },
+    "csv-ingest-quoting": {
+      "gates": {
+        "schema": {
+          "passed": true,
+          "reason": "valid contract and required files"
+        },
+        "build": {
+          "passed": true,
+          "reason": "both pinned stages built"
+        },
+        "nop": {
+          "passed": true,
+          "reason": "reward=0.000, failed levels=easy,hard,medium"
+        },
+        "oracle": {
+          "passed": true,
+          "reason": "reward=1.000, 0 failed"
+        },
+        "determinism": {
+          "passed": true,
+          "reason": "three identical outcome vectors"
+        },
+        "necessity": {
+          "passed": true,
+          "reason": "01-encoding: 4 failed, 02-lines: 4 failed, 03-identity: 4 failed"
+        },
+        "isolation": {
+          "passed": true,
+          "reason": "agent isolated=True, live edit preserved, read-only test mount=True"
+        },
+        "alignment": {
+          "passed": true,
+          "reason": "no candidates"
+        },
+        "collection": {
+          "passed": true,
+          "reason": "10 tests collected"
+        },
+        "leak": {
+          "passed": true,
+          "reason": "no candidates"
+        }
+      },
+      "valid": true,
+      "tests": [
+        {
+          "name": "test_outputs.py::test_spreadsheet_signature",
+          "level": "easy",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_handling_note_wraps",
+          "level": "easy",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_identifier_and_quantity_have_different_types",
+          "level": "easy",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_signature_and_reordered_header",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_crlf_in_quoted_note_and_escaped_quote",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_neighboring_label_series_do_not_collide",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_error_after_signature_and_wrapped_note",
+          "level": "medium",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_duplicate_after_similar_label",
+          "level": "hard",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_internal_empty_line_and_bom_are_payload",
+          "level": "hard",
+          "passed": true
+        },
+        {
+          "name": "test_outputs.py::test_crlf_and_lf_notes_in_one_delivery",
+          "level": "hard",
+          "passed": true
+        }
+      ],
+      "digest": "5ef6f57e6cc872ddc4ad2fbbf2cdfc4f87372c1698e4c04627ed68a09a342858",
+      "identity": "d810c7ce73d5aa080da4e3b49d1f4b1d63bebf9c5a97c1930a31c96c86a14273",
+      "images": {
+        "agent": "sha256:7b3de16680ca8b720a76162edf2a224fab0ce337f3d45697737ff7cb1809caf8",
+        "grader": "sha256:bce83f21614ccb97e891e2a6ed752a0e38dae3488c03833be7b6eee99626f621"
+      },
+      "nop": [
+        {
+          "name": "test_outputs.py::test_spreadsheet_signature",
+          "level": "easy",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_handling_note_wraps",
+          "level": "easy",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_identifier_and_quantity_have_different_types",
+          "level": "easy",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_signature_and_reordered_header",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_crlf_in_quoted_note_and_escaped_quote",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_neighboring_label_series_do_not_collide",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_error_after_signature_and_wrapped_note",
+          "level": "medium",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_duplicate_after_similar_label",
+          "level": "hard",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_internal_empty_line_and_bom_are_payload",
+          "level": "hard",
+          "passed": false
+        },
+        {
+          "name": "test_outputs.py::test_crlf_and_lf_notes_in_one_delivery",
+          "level": "hard",
+          "passed": false
+        }
+      ],
+      "repeats": [
+        [
+          {
+            "name": "test_outputs.py::test_spreadsheet_signature",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_handling_note_wraps",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_identifier_and_quantity_have_different_types",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_signature_and_reordered_header",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_crlf_in_quoted_note_and_escaped_quote",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_neighboring_label_series_do_not_collide",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_error_after_signature_and_wrapped_note",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_duplicate_after_similar_label",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_internal_empty_line_and_bom_are_payload",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_crlf_and_lf_notes_in_one_delivery",
+            "level": "hard",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "name": "test_outputs.py::test_spreadsheet_signature",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_handling_note_wraps",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_identifier_and_quantity_have_different_types",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_signature_and_reordered_header",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_crlf_in_quoted_note_and_escaped_quote",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_neighboring_label_series_do_not_collide",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_error_after_signature_and_wrapped_note",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_duplicate_after_similar_label",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_internal_empty_line_and_bom_are_payload",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_crlf_and_lf_notes_in_one_delivery",
+            "level": "hard",
+            "passed": true
+          }
+        ],
+        [
+          {
+            "name": "test_outputs.py::test_spreadsheet_signature",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_handling_note_wraps",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_identifier_and_quantity_have_different_types",
+            "level": "easy",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_signature_and_reordered_header",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_crlf_in_quoted_note_and_escaped_quote",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_neighboring_label_series_do_not_collide",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_error_after_signature_and_wrapped_note",
+            "level": "medium",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_duplicate_after_similar_label",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_internal_empty_line_and_bom_are_payload",
+            "level": "hard",
+            "passed": true
+          },
+          {
+            "name": "test_outputs.py::test_crlf_and_lf_notes_in_one_delivery",
+            "level": "hard",
+            "passed": true
+          }
+        ]
+      ],
+      "omissions": {
+        "01-encoding": [
+          "test_outputs.py::test_spreadsheet_signature",
+          "test_outputs.py::test_signature_and_reordered_header",
+          "test_outputs.py::test_error_after_signature_and_wrapped_note",
+          "test_outputs.py::test_internal_empty_line_and_bom_are_payload"
+        ],
+        "02-lines": [
+          "test_outputs.py::test_handling_note_wraps",
+          "test_outputs.py::test_crlf_in_quoted_note_and_escaped_quote",
+          "test_outputs.py::test_internal_empty_line_and_bom_are_payload",
+          "test_outputs.py::test_crlf_and_lf_notes_in_one_delivery"
+        ],
+        "03-identity": [
+          "test_outputs.py::test_identifier_and_quantity_have_different_types",
+          "test_outputs.py::test_neighboring_label_series_do_not_collide",
+          "test_outputs.py::test_duplicate_after_similar_label",
+          "test_outputs.py::test_internal_empty_line_and_bom_are_payload"
+        ]
+      }
+    }
+  },
+  "valid": true
+}

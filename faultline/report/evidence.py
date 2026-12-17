@@ -13,7 +13,10 @@ PENDING = "TBD (run: make eval AGENT=scripted)"
 
 
 def percent(value: float | None) -> str:
-    return MISSING if value is None else f"{value:.1%}"
+    if value is None:
+        return MISSING
+    number = f"{value * 100:.2f}".removesuffix("0")
+    return f"{number}%"
 
 
 def interval(metrics: Record) -> str:
