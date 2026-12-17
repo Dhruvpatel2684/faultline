@@ -1,0 +1,18 @@
+slug = "token-bucket-burst"
+title = "Honor burst credits on a tile rendering worker"
+domain = "Rate limiting"
+difficulty = "medium"
+bug_count = 3
+timeout_sec = 300
+tags = ["python", "rate-limiting", "integer-arithmetic", "clocks"]
+author = "Dhruv Patel"
+version = "1.0.0"
+created = 2026-12-17
+expected_tests = 10
+
+[limits]
+cpu = 1.0
+memory = "256m"
+pids = 64
+
+[calibration]

@@ -1,0 +1,12 @@
+{
+  "requirement": "^0.5.4-preview.1",
+  "available": [
+    "0.6.0",
+    "0.5.5+boston",
+    "0.5.3",
+    "0.5.4-preview.1",
+    "0.5.4-preview.9+studio",
+    "0.5.4-preview.10",
+    "0.5.5+zurich"
+  ]
+}

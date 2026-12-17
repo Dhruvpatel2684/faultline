@@ -1,0 +1,4 @@
+cat intake.py
+python -I /app/main.py < shipment.csv
+sed -i 's/payload.decode("utf-8")/payload.decode("utf-8-sig")/' intake.py
+python -I /app/main.py < shipment.csv

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "Makefile",
+    "before": "screen.html render.py | dist/%.vtt dist",
+    "after": "screen.html render.py dist/%.vtt | dist"
+  }
+]

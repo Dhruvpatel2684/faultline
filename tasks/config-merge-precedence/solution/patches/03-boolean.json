@@ -1,0 +1,7 @@
+[
+  {
+    "file": "preferences.py",
+    "before": "        return bool(raw)",
+    "after": "        word = raw.strip().lower()\n        if word not in {\"true\", \"false\"}:\n            raise InvalidSetting(name)\n        return word == \"true\""
+  }
+]

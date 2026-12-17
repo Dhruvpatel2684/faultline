@@ -1,0 +1,7 @@
+[
+  {
+    "file": "upgrades.py",
+    "before": "key=lambda entry: entry.path.name",
+    "after": "key=lambda entry: entry.version"
+  }
+]

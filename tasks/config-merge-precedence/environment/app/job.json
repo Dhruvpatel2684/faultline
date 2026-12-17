@@ -1,0 +1,24 @@
+{
+  "recipe": {
+    "layout": {
+      "columns": [
+        "shelf",
+        "glaze",
+        "potter"
+      ],
+      "copies": 8
+    },
+    "legend": {
+      "swatches": []
+    }
+  },
+  "studio": {
+    "layout": {
+      "copies": 4,
+      "landscape": true
+    },
+    "legend": {
+      "title": "Open studio"
+    }
+  }
+}

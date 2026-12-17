@@ -1,0 +1,7 @@
+[
+  {
+    "file": "resolver.py",
+    "before": "key=lambda item: (item.precedence(), item.build),",
+    "after": "key=Release.precedence,"
+  }
+]

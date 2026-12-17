@@ -1,0 +1,7 @@
+[
+  {
+    "file": "preferences.py",
+    "before": "merged[key] = previous + value",
+    "after": "merged[key] = list(value)"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "capacity": 5,
+  "tokens_per_second": 2,
+  "opened_at_ms": 1716000000000,
+  "jobs": [
+    {
+      "tile": "district-0",
+      "cost": 2,
+      "elapsed_ms": 0,
+      "utc_ms": 1716000000000
+    },
+    {
+      "tile": "district-1",
+      "cost": 4,
+      "elapsed_ms": 0,
+      "utc_ms": 1716000000000
+    },
+    {
+      "tile": "district-2",
+      "cost": 3,
+      "elapsed_ms": 250,
+      "utc_ms": 1716000000250
+    },
+    {
+      "tile": "district-3",
+      "cost": 1,
+      "elapsed_ms": 500,
+      "utc_ms": 1716000000500
+    },
+    {
+      "tile": "district-4",
+      "cost": 1,
+      "elapsed_ms": 500,
+      "utc_ms": 1716000000500
+    },
+    {
+      "tile": "district-5",
+      "cost": 2,
+      "elapsed_ms": 6500,
+      "utc_ms": 1716000006500
+    }
+  ]
+}

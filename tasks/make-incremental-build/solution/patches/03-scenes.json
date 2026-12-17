@@ -1,0 +1,7 @@
+[
+  {
+    "file": "Makefile",
+    "before": "scenes/%.json $(SOURCES) render.py",
+    "after": "scenes/%.json render.py"
+  }
+]

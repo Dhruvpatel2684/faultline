@@ -1,0 +1,12 @@
+[
+  {
+    "file": "intake.py",
+    "before": "import csv\n",
+    "after": "import csv\nimport io\n"
+  },
+  {
+    "file": "intake.py",
+    "before": "csv.reader(text.splitlines(), strict=True)",
+    "after": "csv.reader(io.StringIO(text, newline=\"\"), strict=True)"
+  }
+]

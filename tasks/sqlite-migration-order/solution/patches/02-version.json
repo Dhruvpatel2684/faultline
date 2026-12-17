@@ -1,0 +1,7 @@
+[
+  {
+    "file": "upgrades.py",
+    "before": "WHERE filename = ?\",\n        (migration.path.name,),",
+    "after": "WHERE version = ?\",\n        (migration.version,),"
+  }
+]

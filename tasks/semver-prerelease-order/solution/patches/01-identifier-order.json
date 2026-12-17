@@ -1,0 +1,12 @@
+[
+  {
+    "file": "release.py",
+    "before": "VersionKey: TypeAlias = tuple[Core, bool, tuple[str, ...]]",
+    "after": "IdentifierKey: TypeAlias = tuple[int, int | str]\nVersionKey: TypeAlias = tuple[Core, bool, tuple[IdentifierKey, ...]]"
+  },
+  {
+    "file": "release.py",
+    "before": "        return self.core, not self.preview, self.preview",
+    "after": "        identifiers: tuple[IdentifierKey, ...] = tuple(\n            (0, int(part)) if part.isdigit() else (1, part) for part in self.preview\n        )\n        return self.core, not self.preview, identifiers"
+  }
+]

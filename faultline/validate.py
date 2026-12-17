@@ -10,7 +10,7 @@ from typing import Any
 
 from . import lint, sandbox
 from .grading import Grade
-from .integrity import digest
+from .integrity import digest, task_identity
 from .transfer import test_mount
 
 GATES = (
@@ -39,6 +39,7 @@ def validate_task(folder: Path) -> Report:
     try:
         spec = lint.schema(folder)
         report["digest"] = digest(folder)
+        report["identity"] = task_identity(folder)
         record("schema", True, "valid contract and required files")
         for active, check in [("alignment", lint.alignment), ("leak", lint.leaks)]:
             flags = check(folder)
@@ -54,6 +55,7 @@ def validate_task(folder: Path) -> Report:
                 isolated = sandbox.isolated(name)
                 sandbox.snapshot(name, clean)
             with test_mount(folder / "tests", images.grader) as mount:
+                active = "collection"
                 collected = sandbox.grade(clean, spec, images.grader, mount, collect=True)
                 record(
                     "isolation",

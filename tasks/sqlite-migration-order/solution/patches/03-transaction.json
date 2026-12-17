@@ -1,0 +1,7 @@
+[
+  {
+    "file": "upgrades.py",
+    "before": "db.executescript(sql)",
+    "after": "db.executescript(\"BEGIN IMMEDIATE;\\n\" + sql)"
+  }
+]

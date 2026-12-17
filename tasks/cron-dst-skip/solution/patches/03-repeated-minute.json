@@ -1,0 +1,7 @@
+[
+  {
+    "file": "timetable.py",
+    "before": "return {local.replace(tzinfo=zone).astimezone(UTC)}",
+    "after": "return {local.replace(tzinfo=zone, fold=i).astimezone(UTC) for i in (0, 1)}"
+  }
+]

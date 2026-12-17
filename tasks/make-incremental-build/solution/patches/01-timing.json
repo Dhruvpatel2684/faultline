@@ -1,0 +1,7 @@
+[
+  {
+    "file": "Makefile",
+    "before": "render.py | dist\n\t$(RENDER) captions",
+    "after": "render.py timing.json | dist\n\t$(RENDER) captions"
+  }
+]

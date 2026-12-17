@@ -1,0 +1,3 @@
+cat Makefile
+python3 -c 'from pathlib import Path; p = Path("Makefile"); p.write_text(p.read_text().replace("$(SOURCES) render.py", "timing.json render.py"))'
+make -n all

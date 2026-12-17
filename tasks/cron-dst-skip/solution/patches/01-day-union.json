@@ -1,0 +1,7 @@
+[
+  {
+    "file": "expression.py",
+    "before": "return by_month_day and by_weekday",
+    "after": "return by_month_day or by_weekday"
+  }
+]

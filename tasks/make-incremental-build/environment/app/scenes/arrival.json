@@ -1,0 +1,17 @@
+[
+  {
+    "start_ms": 1250,
+    "end_ms": 3450,
+    "text": "That bell means the boat is close."
+  },
+  {
+    "start_ms": 4000,
+    "end_ms": 7100,
+    "text": "I can't see a thing."
+  },
+  {
+    "start_ms": 7900,
+    "end_ms": 10500,
+    "text": "Watch for the lantern."
+  }
+]

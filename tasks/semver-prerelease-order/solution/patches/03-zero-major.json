@@ -1,0 +1,7 @@
+[
+  {
+    "file": "resolver.py",
+    "before": "        major, minor, _patch = self.lower.core\n        if self.operator == \"~\":\n            return major, minor + 1, 0\n        return major + 1, 0, 0",
+    "after": "        major, minor, patch = self.lower.core\n        if self.operator == \"~\" or (major == 0 and minor > 0):\n            return major, minor + 1, 0\n        if major == 0:\n            return 0, 0, patch + 1\n        return major + 1, 0, 0"
+  }
+]

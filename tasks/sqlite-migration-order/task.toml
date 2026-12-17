@@ -1,0 +1,18 @@
+slug = "sqlite-migration-order"
+title = "Keep exhibit loan databases consistent during upgrades"
+domain = "Databases"
+difficulty = "hard"
+bug_count = 3
+timeout_sec = 300
+expected_tests = 10
+tags = ["python","sqlite","migrations"]
+author = "Dhruv Patel"
+version = "1.0.0"
+created = 2026-12-17
+
+[limits]
+cpu = 1.0
+memory = "256m"
+pids = 64
+
+[calibration]

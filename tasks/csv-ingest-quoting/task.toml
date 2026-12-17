@@ -1,0 +1,18 @@
+slug = "csv-ingest-quoting"
+title = "Preserve greenhouse labels during shipment import"
+domain = "Data ingestion"
+difficulty = "easy"
+bug_count = 3
+timeout_sec = 300
+expected_tests = 10
+tags = ["python","csv","unicode"]
+author = "Dhruv Patel"
+version = "1.0.0"
+created = 2026-12-17
+
+[limits]
+cpu = 1.0
+memory = "256m"
+pids = 64
+
+[calibration]

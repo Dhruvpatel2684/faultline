@@ -1,0 +1,98 @@
+.venv/bin/faultline validate --all
+config-merge-precedence
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-order: 3 failed, 02-lists: 3 failed, 03-boolean: 5 failed
+  PASS isolation     agent isolated=True, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+cron-dst-skip
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-day-union: 4 failed, 02-absent-minute: 3 failed, 03-repeated-minute: 4 failed
+  PASS isolation     agent isolated=True, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+csv-ingest-quoting
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-encoding: 4 failed, 02-lines: 4 failed, 03-identity: 4 failed
+  PASS isolation     agent isolated=True, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+ledger-rounding-drift
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-unit: 5 failed, 02-ties: 4 failed, 03-balance: 3 failed
+  PASS isolation     agent isolated=True, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+make-incremental-build
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-timing: 3 failed, 02-preview: 6 failed, 03-scenes: 4 failed
+  PASS isolation     agent isolated=True, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+semver-prerelease-order
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-identifier-order: 6 failed, 02-mirror-priority: 3 failed, 03-zero-major: 3 failed
+  PASS isolation     agent isolated=True, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+sqlite-migration-order
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-order: 4 failed, 02-version: 3 failed, 03-transaction: 4 failed
+  PASS isolation     agent isolated=True, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+token-bucket-burst
+  PASS schema        valid contract and required files
+  PASS build         both pinned stages built
+  PASS nop           reward=0.000, failed levels=easy,hard,medium
+  PASS oracle        reward=1.000, 0 failed
+  PASS determinism   three identical outcome vectors
+  PASS necessity     01-cap-balance: 4 failed, 02-subsecond-credit: 6 failed, 03-elapsed-clock: 3 failed
+  PASS isolation     agent isolated=True, read-only test mount=True
+  PASS alignment     no candidates
+  PASS collection    10 tests collected
+  PASS leak          no candidates
+Task                           Passed   Status
+config-merge-precedence        10/10    PASS
+cron-dst-skip                  10/10    PASS
+csv-ingest-quoting             10/10    PASS
+ledger-rounding-drift          10/10    PASS
+make-incremental-build         10/10    PASS
+semver-prerelease-order        10/10    PASS
+sqlite-migration-order         10/10    PASS
+token-bucket-burst             10/10    PASS

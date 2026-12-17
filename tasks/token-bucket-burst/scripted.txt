@@ -1,0 +1,4 @@
+cat bucket.py
+python -I /app/main.py < /app/city.json
+python -c 'from pathlib import Path; p = Path("bucket.py"); p.write_text(p.read_text().replace("min(self.limit, self.balance) + earned", "min(self.limit, self.balance + earned)"))'
+python -I /app/main.py < /app/city.json

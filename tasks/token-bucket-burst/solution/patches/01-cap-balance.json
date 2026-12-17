@@ -1,0 +1,7 @@
+[
+  {
+    "file": "bucket.py",
+    "before": "self.balance = min(self.limit, self.balance) + earned",
+    "after": "self.balance = min(self.limit, self.balance + earned)"
+  }
+]

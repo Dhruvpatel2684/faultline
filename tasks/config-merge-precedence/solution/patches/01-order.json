@@ -1,0 +1,7 @@
+[
+  {
+    "file": "preferences.py",
+    "before": "(recipe, studio, operator)",
+    "after": "(studio, recipe, operator)"
+  }
+]

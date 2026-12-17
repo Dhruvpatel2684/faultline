@@ -1,0 +1,7 @@
+[
+  {
+    "file": "bucket.py",
+    "before": "    previous_ms = workload.opened_at_ms\n    for job in workload.jobs:\n        current_ms = job[\"utc_ms\"]",
+    "after": "    previous_ms = 0\n    for job in workload.jobs:\n        current_ms = job[\"elapsed_ms\"]"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "layout": {
+    "columns": [
+      "clay",
+      "glaze"
+    ],
+    "copies": 1,
+    "landscape": false
+  },
+  "legend": {
+    "enabled": true,
+    "swatches": [
+      "stoneware"
+    ],
+    "title": "Kiln card"
+  }
+}

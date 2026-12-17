@@ -1,0 +1,7 @@
+[
+  {
+    "file": "bucket.py",
+    "before": "        seconds = duration_ms // MILLIS\n        earned = seconds * self.rate * MILLIS",
+    "after": "        earned = duration_ms * self.rate"
+  }
+]

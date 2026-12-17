@@ -1,0 +1,4 @@
+cat release.py resolver.py
+python -I /app/main.py < /app/mirror.json
+python -c 'from pathlib import Path; p = Path("resolver.py"); p.write_text(p.read_text().replace("lambda item: (item.precedence(), item.build)", "Release.precedence"))'
+python -I /app/main.py < /app/mirror.json

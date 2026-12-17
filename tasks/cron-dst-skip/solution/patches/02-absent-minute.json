@@ -1,0 +1,7 @@
+[
+  {
+    "file": "timetable.py",
+    "before": "                if request.after < instant <= request.until:",
+    "after": "                if instant.astimezone(request.zone).replace(tzinfo=None) != slot:\n                    continue\n                if request.after < instant <= request.until:"
+  }
+]

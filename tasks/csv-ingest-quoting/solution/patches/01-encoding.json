@@ -1,0 +1,7 @@
+[
+  {
+    "file": "intake.py",
+    "before": "payload.decode(\"utf-8\")",
+    "after": "payload.decode(\"utf-8-sig\")"
+  }
+]

@@ -1,0 +1,4 @@
+cat expression.py timetable.py
+python -I /app/main.py < /app/nursery.json
+python -c 'from pathlib import Path; p = Path("expression.py"); p.write_text(p.read_text().replace("return by_month_day and by_weekday", "return by_month_day or by_weekday"))'
+echo '{"job":"east","time_zone":"UTC","schedule":"0 6 2 * 0","after":"2024-01-01T00:00Z","until":"2024-01-07T12:00Z"}' | python -I /app/main.py

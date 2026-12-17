@@ -1,0 +1,4 @@
+cat preferences.py defaults.json
+KILN_LEGEND=false python -I /app/main.py < job.json
+sed -i 's/previous + value/list(value)/' preferences.py
+KILN_LEGEND=false python -I /app/main.py < job.json

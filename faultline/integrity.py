@@ -41,3 +41,12 @@ def check_workspace(app: Path) -> None:
             or ((file.is_dir() or file.suffix == ".py") and file.stem in reserved)
         ):
             raise Tampering(f"forbidden workspace entry: {file.relative_to(app)}")
+
+
+def task_identity(folder: Path) -> str:
+    """Leave post-run calibration notes outside the identity to avoid a circular hash."""
+    from .spec import load_spec
+
+    spec = load_spec(folder).model_dump_json(exclude={"calibration"})
+    data = digest(folder, identity=True) + spec + digest(Path(__file__).parent / "grader")
+    return hashlib.sha256(data.encode()).hexdigest()
